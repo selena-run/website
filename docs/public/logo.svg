@@ -1,0 +1,50 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="60" x2="920" y2="980" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6D45C9"/>
+      <stop offset="0.5" stop-color="#4330A6"/>
+      <stop offset="1" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <radialGradient id="sky" cx="0.7" cy="0.3" r="0.85">
+      <stop offset="0" stop-color="#8B6DEB" stop-opacity="0.35"/>
+      <stop offset="0.7" stop-color="#8B6DEB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moon" x1="300" y1="240" x2="700" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFBF0"/>
+      <stop offset="1" stop-color="#FBE3A6"/>
+    </linearGradient>
+    <mask id="cres">
+      <circle cx="520" cy="512" r="258" fill="#fff"/>
+      <circle cx="648" cy="418" r="246" fill="#000"/>
+    </mask>
+    <filter id="halo" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="twinkle" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Apple macOS icon grid: the art body is 824/1024 (~80.5%) of the canvas with
+       ~100px transparent margin, so it sits at the same apparent size as native
+       apps in the Dock / Cmd-Tab switcher. Everything is authored in full 0..1024
+       space, then scaled+centered into that safe area by this one group. -->
+  <g transform="translate(100 100) scale(0.8046875)">
+    <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+    <rect width="1024" height="1024" rx="224" fill="url(#sky)"/>
+
+    <!-- Soft lunar halo, then the crescent (large disc minus an offset disc). -->
+    <g mask="url(#cres)">
+      <circle cx="520" cy="512" r="258" fill="#FDE68A" opacity="0.55" filter="url(#halo)"/>
+      <circle cx="520" cy="512" r="258" fill="url(#moon)"/>
+    </g>
+
+    <!-- Arcane sparkles — the goddess wink, gold like the brand accent. -->
+    <g fill="#FDE68A" filter="url(#twinkle)">
+      <path transform="translate(690 296)" d="M0,-60 Q9,-9 60,0 Q9,9 0,60 Q-9,9 -60,0 Q-9,-9 0,-60 Z"/>
+      <path transform="translate(772 430)" d="M0,-30 Q5,-5 30,0 Q5,5 0,30 Q-5,5 -30,0 Q-5,-5 0,-30 Z"/>
+      <path transform="translate(628 214)" d="M0,-18 Q3,-3 18,0 Q3,3 0,18 Q-3,3 -18,0 Q-3,-3 0,-18 Z"/>
+    </g>
+  </g>
+</svg>

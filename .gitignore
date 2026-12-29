@@ -1,0 +1,11 @@
+node_modules/
+# 发布前扫描的词表(见 scripts/scan-sensitive.mjs)
+.scan-patterns.txt
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+# Vite 打包配置时的临时文件,dev server 被中途杀掉会残留,里面有本机绝对路径
+*.timestamp-*.mjs
+# 截图、调研用的 Selena 源码副本,不进本仓库
+.research/
+# Selena 的宿主执行通道留下的产物(调试/截图中间文件),不进仓库
+.selena-out/

@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "name": "Selena 公共插件源",
+  "plugins": [
+    {
+      "id": "kindle",
+      "name": "Kindle 看板",
+      "description": "把旧 Kindle 变成桌上的看板,显示待办、日程和天气。",
+      "category": "device",
+      "features": [
+        "有变化才刷屏:待办、日程、天气变了就更新,额度涨够 5 个点更新一次;下班后电脑没锁屏也照常更新。",
+        "四种版式:经典、日历页、时间轴、专注;可以竖放或横放,也能在 Kindle 上按键换方向。",
+        "经典版上带一只小动物(企鹅、猫、天气团子、柴犬一天一个),跟着天气和当天的安排说句话,不占待办和日程的地方,可以关掉。",
+        "可选隐私保护:电脑锁屏或拔线后藏起待办和日程,换成时间、日期、天气和一只小动物(企鹅、猫、天气团子、柴犬一天一个);不靠电脑也会走,每 5 分钟一次。",
+        "可选电池保护:一直插着线时,电量到上限停充,降到下限再充。",
+        "对话里可以改屏底那行备注;连续 30 分钟连不上会提醒你。"
+      ],
+      "setup": [
+        "只支持 Kindle Keyboard(第三代,2010 年款),要先越狱并装好 USBNetwork。",
+        "按 README 把看板脚本部署到 Kindle,用 USB 线接在这台 Mac 上。",
+        "USB 网卡地址不对时,插件会用 networksetup 把它改成 192.168.2.1。"
+      ],
+      "versions": [
+        {
+          "version": "0.7.2",
+          "engines": {
+            "selena": "^0.1.4"
+          },
+          "capabilities": [
+            "ui.cards",
+            "jobs",
+            "tasks.read",
+            "events",
+            "usage.read",
+            "workcal.read",
+            "weather.read",
+            "attention",
+            "tools"
+          ],
+          "egress": [
+            {
+              "host": "192.168.2.2",
+              "when": "每 5 分钟一次,待办改了以后;下班后和休息日只在电脑没锁屏时\n开了隐私保护时,电脑锁屏、解锁、插回线的时候;往后 10 天的离线画面每天传一次,预报变了再传(最多 3 小时一次)\n你在设置页点按钮、对话里改备注时",
+              "why": "传看板图并让它显示。图里有待办标题、日程标题和会议室、天气、额度百分比、备注;隐私模式下日程只写「忙碌」,锁屏页和离线画面里只有时间、日期和天气。还会校准 Kindle 的时钟,把方向、电池和隐私设置写到设备上。",
+              "who": "USB 线另一头的 Kindle",
+              "via": "SSH 22 端口,不出这台电脑"
+            }
+          ],
+          "url": "kindle-0.7.2.tgz",
+          "sha256": "a3010211660dee8e937cf8ee22bba64b03f5d41b99c6394d24a0467a9b696857",
+          "size": 1415547,
+          "publishedAt": "2026-12-29T12:10:48Z"
+        }
+      ]
+    },
+    {
+      "id": "foreground",
+      "name": "前台应用记录",
+      "description": "让时间线记下你当时在用哪个应用、看哪个网页。",
+      "category": "device",
+      "features": [
+        "记录前台应用的名字,不需要授权。",
+        "前台是 Chrome 或 Safari 时,再记当前标签页的域名和标题;不读路径和查询参数。",
+        "前台是别的应用时,再记最前面那个窗口的标题。",
+        "不装的话,其他应用的时间在时间线上记成「没采到」。"
+      ],
+      "setup": [
+        "只支持 macOS。",
+        "读浏览器要「自动化」授权,每个浏览器第一次会弹框问你;拒绝后只记「浏览器」。",
+        "读窗口标题要「屏幕录制」授权。插件不截屏,也不会主动弹框要;没授权就只记应用名。"
+      ],
+      "versions": [
+        {
+          "version": "0.2.1",
+          "engines": {
+            "selena": "^0.1.3"
+          },
+          "platforms": [
+            "darwin"
+          ],
+          "capabilities": [
+            "foreground"
+          ],
+          "egress": [],
+          "url": "foreground-0.2.1.tgz",
+          "sha256": "66e85e6609d10f6e10871bb2be7bdd80a2cb9e93bc0a49cba4b6da97c13a167f",
+          "size": 3460,
+          "publishedAt": "2026-12-29T12:10:48Z"
+        }
+      ]
+    },
+    {
+      "id": "skin-shouzhang",
+      "name": "手账外观",
+      "description": "纸色底、粉彩马克笔、手写题注;深色模式是糖果色。",
+      "category": "skin",
+      "features": [
+        "提供一套「手账」风格,有浅色和深色。"
+      ],
+      "versions": [
+        {
+          "version": "1.0.6",
+          "engines": {
+            "selena": "^0.1.4"
+          },
+          "capabilities": [
+            "ui.skin"
+          ],
+          "egress": [],
+          "url": "skin-shouzhang-1.0.6.tgz",
+          "sha256": "5d31f8e1784c9092d426631ed5d9e078b34e4d2e4dffcd9a7294d4028b9acfc6",
+          "size": 1528494,
+          "publishedAt": "2026-12-29T12:10:48Z"
+        }
+      ]
+    },
+    {
+      "id": "skin-daoying",
+      "name": "倒影外观",
+      "description": "纸白和墨蓝两种底色对调,配宋体字标和剪影图标。",
+      "category": "skin",
+      "features": [
+        "提供一套「倒影」风格,有浅色和深色。",
+        "助理头像是一张侧脸剪影。"
+      ],
+      "versions": [
+        {
+          "version": "1.0.5",
+          "engines": {
+            "selena": "^0.1.4"
+          },
+          "capabilities": [
+            "ui.skin"
+          ],
+          "egress": [],
+          "url": "skin-daoying-1.0.5.tgz",
+          "sha256": "71a035a140228fbc4ed8056d64e01ddf509a9a6c22b9f4ec4cf0e3a303a1656a",
+          "size": 27483,
+          "publishedAt": "2026-12-29T12:34:15Z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+/* 配色取自 Selena 默认皮肤(src/renderer/src/skins/selena.css 的 --accent #6247c9)
+   和应用图标的渐变(resources/icon.svg:#6D45C9 → #4330A6 → #1E1B4B,月牙 #FBE3A6)。 */
+
+:root {
+  --vp-c-brand-1: #6247c9;
+  --vp-c-brand-2: #533aad;
+  --vp-c-brand-3: #6d45c9;
+  --vp-c-brand-soft: rgba(98, 71, 201, 0.12);
+
+  --selena-moon: #fbe3a6;
+  --selena-night: #1e1b4b;
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #6d45c9 10%, #4330a6 55%, #c79a3a 100%);
+  --vp-home-hero-image-background-image: radial-gradient(circle at 60% 40%, rgba(139, 109, 235, 0.45), rgba(30, 27, 75, 0) 70%);
+  --vp-home-hero-image-filter: blur(48px);
+}
+
+.dark {
+  --vp-c-brand-1: #a594f0;
+  --vp-c-brand-2: #8b77e6;
+  --vp-c-brand-3: #6d45c9;
+  --vp-c-brand-soft: rgba(165, 148, 240, 0.16);
+  --vp-home-hero-name-background: linear-gradient(120deg, #b6a5ff 10%, #8b6deb 50%, #fbe3a6 100%);
+}
+
+/* 中文正文行距稍放宽 */
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.8;
+}
+
+/* 键帽 */
+.vp-doc kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 0.4em;
+  border: 1px solid var(--vp-c-divider);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--vp-c-bg-soft);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.85em;
+  line-height: 1.6;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 界面路径:「设置 → 连接 → 节点」 */
+.vp-doc .ui-path {
+  padding: 0.1em 0.45em;
+  border-radius: 4px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+
+/* 首页下方的自定义区块 */
+.home-section {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 48px 24px 0;
+}
+@media (min-width: 640px) {
+  .home-section { padding: 64px 48px 0; }
+}
+@media (min-width: 960px) {
+  .home-section { padding: 72px 64px 0; }
+}
+.home-section h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  border: none;
+}
+.home-section .lead {
+  margin: 0 0 28px;
+  color: var(--vp-c-text-2);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.home-section:last-child {
+  padding-bottom: 96px;
+}
+
+/* ============================================================
+   首页特效。都只作用于 .VPHome / .home-* 之下,文档页不受影响。
+   ============================================================ */
+
+:root {
+  /* 玻璃卡片:浅色是半透明白,深色是半透明夜紫 */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-edge-1: rgba(139, 109, 235, 0.55);
+  --glass-edge-2: rgba(139, 109, 235, 0.16);
+  --glass-edge-3: rgba(233, 183, 100, 0.5);
+  --spot: rgba(139, 109, 235, 0.16);
+}
+.dark {
+  --glass-bg: rgba(24, 20, 52, 0.55);
+  --glass-edge-1: rgba(182, 165, 255, 0.55);
+  --glass-edge-2: rgba(182, 165, 255, 0.12);
+  --glass-edge-3: rgba(251, 227, 166, 0.45);
+  --spot: rgba(182, 165, 255, 0.14);
+}
+
+/* 首页底色交给 HomeSky,页脚也透出星空 */
+.Layout:has(.VPHome) .VPFooter {
+  background: transparent;
+}
+.dark .Layout:has(.VPHome) {
+  --vp-nav-bg-color: rgba(13, 11, 36, 0.72);
+}
+.Layout:has(.VPHome) .VPNavBar:not(.top) .content-body,
+.Layout:has(.VPHome) .VPNavBar:not(.top) .title {
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+/* ---- hero ---- */
+.VPHome .VPHero .name {
+  /* 流动的渐变标题 */
+  background-size: 220% auto;
+  animation: hero-shimmer 9s ease-in-out infinite alternate;
+  filter: drop-shadow(0 6px 28px rgba(139, 109, 235, 0.35));
+}
+:root {
+  --vp-home-hero-name-background: linear-gradient(110deg, #6d45c9 0%, #4330a6 25%, #c2418f 50%, #d9822b 75%, #6d45c9 100%);
+}
+.dark {
+  --vp-home-hero-name-background: linear-gradient(110deg, #b6a5ff 0%, #8b6deb 22%, #ff9fd0 48%, #fbe3a6 72%, #b6a5ff 100%);
+}
+@media (min-width: 960px) {
+  .VPHome .VPHero .name,
+  .VPHome .VPHero .text {
+    font-size: 64px;
+    line-height: 72px;
+  }
+  .VPHome .VPHero .name {
+    font-size: 84px;
+    line-height: 92px;
+    letter-spacing: -0.03em;
+  }
+}
+.VPHome .VPHero .text {
+  letter-spacing: -0.02em;
+}
+.VPHome .VPHero .tagline {
+  font-size: 17px;
+  line-height: 1.85;
+  max-width: 560px;
+}
+@media (min-width: 960px) {
+  .VPHome .VPHero .tagline {
+    font-size: 19px;
+  }
+}
+/* hero 自带的那团模糊背景我们不用了,HeroMoon 自己有光晕 */
+.VPHome .VPHero .image-bg {
+  display: none;
+}
+@media (min-width: 960px) {
+  .VPHome .VPHero .image-container {
+    transform: none;
+  }
+}
+
+/* 主按钮:渐变 + 光晕 + 扫光 */
+.VPHome .VPButton.brand {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  background: linear-gradient(120deg, #7b55e0, #5136c0 55%, #c2418f);
+  color: #fff;
+  box-shadow: 0 10px 30px -10px rgba(123, 85, 224, 0.85);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.VPHome .VPButton.brand::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: btn-sweep 4.5s ease-in-out infinite;
+}
+.VPHome .VPButton.brand:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px -12px rgba(194, 65, 143, 0.8);
+}
+.VPHome .VPButton.alt {
+  border-color: var(--glass-edge-1);
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.25s, border-color 0.25s;
+}
+.VPHome .VPButton.alt:hover {
+  transform: translateY(-2px);
+  border-color: var(--vp-c-brand-1);
+}
+
+@keyframes hero-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+@keyframes btn-sweep {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* ---- 首页区块标题 ---- */
+.section-head {
+  margin-bottom: 40px;
+  text-align: center;
+}
+.section-eyebrow {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 14px;
+  border: 1px solid var(--glass-edge-1);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  color: var(--vp-c-brand-1);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.home-section h2.section-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 960px) {
+  .home-section h2.section-title {
+    font-size: 40px;
+  }
+}
+.section-head .lead {
+  max-width: 640px;
+  margin: 14px auto 0;
+}
+.grad-text {
+  background: linear-gradient(110deg, #7b55e0, #c2418f 55%, #d9822b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .grad-text {
+  background-image: linear-gradient(110deg, #b6a5ff, #ff9fd0 55%, #fbe3a6);
+}
+
+/* ---- v-reveal ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms),
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+/* 卡片自己的 hover 位移要盖过 reveal 的 transform:none */
+.fcard.reveal.is-in:hover {
+  transform: translateY(-6px);
+}
+
+/* ---- 快速开始:终端窗口 ---- */
+.home-terminal {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #8b6deb, #5b8cff 35%, #4fd1c5 60%, #f6c96b 85%, #ff7eb6);
+  background-size: 200% 200%;
+  animation: hero-shimmer 10s ease-in-out infinite alternate;
+  box-shadow: 0 30px 80px -30px rgba(98, 71, 201, 0.7);
+}
+.home-terminal__inner {
+  overflow: hidden;
+  border-radius: 15px;
+  background: #121025;
+}
+.home-terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.45);
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+}
+.home-terminal__bar i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.home-terminal__bar i:nth-child(2) { background: #febc2e; }
+.home-terminal__bar i:nth-child(3) { background: #28c840; }
+.home-terminal__bar span {
+  margin-left: auto;
+  margin-right: auto;
+  transform: translateX(-24px);
+}
+.home-terminal div[class*='language-'] {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.home-terminal div[class*='language-'] pre {
+  padding: 20px 24px !important;
+}
+.home-terminal .lang {
+  display: none;
+}
+/* 终端框不分明暗永远是深底,代码高亮固定用 shiki 的深色那套 */
+.home-terminal .shiki span {
+  color: var(--shiki-dark) !important;
+}
+.home-terminal div[class*='language-'] > button.copy {
+  filter: invert(1) brightness(1.4);
+}
+.home-section .home-terminal + .lead {
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* ---- 底部 CTA ---- */
+.home-cta {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 28px;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 159, 208, 0.35), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(251, 227, 166, 0.35), transparent 55%),
+    linear-gradient(135deg, #2a1f6b, #4330a6 45%, #1e1b4b);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 40px 90px -40px rgba(67, 48, 166, 0.9);
+}
+.home-cta::before {
+  /* 一层细密的星点 */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 32% 78%, #fbe3a6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 58% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 76% 64%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 28%, #fbe3a6 50%, transparent 51%),
+    radial-gradient(1px 1px at 44% 46%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 70%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 94% 86%, #fff 50%, transparent 51%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.home-cta h2 {
+  position: relative;
+  margin: 0 0 12px !important;
+  color: #fff;
+  font-size: 30px !important;
+  font-weight: 800 !important;
+}
+@media (min-width: 960px) {
+  .home-cta { padding: 72px 48px; }
+  .home-cta h2 { font-size: 38px !important; }
+}
+.home-cta p {
+  position: relative;
+  margin: 0 auto 28px;
+  max-width: 560px;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.8;
+}
+.home-cta__actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.home-cta__actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+}
+.home-cta__actions a.primary {
+  background: linear-gradient(120deg, #fffbf0, #fbe3a6);
+  color: #2a1f6b !important;
+  box-shadow: 0 10px 30px -10px rgba(251, 227, 166, 0.8);
+}
+.home-cta__actions a.secondary {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff !important;
+}
+.home-cta__actions a:hover {
+  transform: translateY(-2px);
+}
+.home-cta__actions a.secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPHome .VPHero .name,
+  .home-terminal,
+  .VPHome .VPButton.brand::after {
+    animation: none;
+  }
+}
