@@ -10,7 +10,9 @@ import Shot from './components/Shot.vue'
 import HomeSky from './components/HomeSky.vue'
 import HeroMoon from './components/HeroMoon.vue'
 import TechMarquee from './components/TechMarquee.vue'
+import Mermaid from './components/Mermaid.vue'
 import { reveal } from './reveal'
+import { reloadOnDeploy } from './reload-on-deploy'
 
 export default {
   extends: DefaultTheme,
@@ -23,11 +25,13 @@ export default {
       'home-hero-after': () => h(TechMarquee),
     })
   },
-  enhanceApp({ app }) {
+  enhanceApp({ app, router }) {
     app.directive('reveal', reveal)
     app.component('FeatureShowcase', FeatureShowcase)
     app.component('FeatureGrid', FeatureGrid)
     app.component('SkinStrip', SkinStrip)
     app.component('Shot', Shot)
+    app.component('Mermaid', Mermaid)
+    if (!import.meta.env.SSR) reloadOnDeploy(router)
   },
 } satisfies Theme
