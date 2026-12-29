@@ -1,10 +1,10 @@
 <!--
-  自动生成,不要手改。来源:Selena 仓库(b425fa6a)的 PLUGINS.md。
+  自动生成,不要手改。来源:Selena 仓库(030525d6)的 PLUGINS.md。
   改内容请改 Selena 仓库里的 PLUGINS.md,然后在本站跑 npm run sync。
 -->
 
 ::: info 这一页与 Selena 仓库同步
-内容来自 Selena 源码仓库的 `PLUGINS.md`(版本 `b425fa6a`)。
+内容来自 Selena 源码仓库的 `PLUGINS.md`(版本 `030525d6`)。
 :::
 
 # 写 Selena 插件
