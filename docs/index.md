@@ -4,8 +4,8 @@ title: Selena — 和 AI 一起干活的桌面工作台
 
 hero:
   name: Selena
-  text: 和 AI 一起干活的桌面工作台
-  tagline: 引擎默认是 Claude Code,本机也可以换成 Codex。左边是 AI 对话,右边是编辑器、Git 面板、终端和预览;另有一个助理,管待办和提醒。
+  text: AI 桌面工作台
+  tagline: 默认用 Claude Code,也可换成 Codex。对话、编辑器、Git、终端和预览在一个窗口里,另有助理管待办和提醒。
   actions:
     - theme: brand
       text: 快速开始
