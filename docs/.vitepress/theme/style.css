@@ -120,11 +120,32 @@
 }
 
 /* ---- hero ---- */
+/* 大标题「Selena」和应用里的字标用同一款字体、同一字重。只有拉丁字母,中文会落到后面的衬线字体。
+   文件是 @fontsource/playfair-display 里的原件,许可见 fonts/playfair-display-LICENSE.txt;
+   首页的预加载在 config.mts 的 transformHead。 */
+@font-face {
+  font-family: 'Playfair Display';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('./fonts/playfair-display-latin-500-normal.woff2') format('woff2');
+}
 .VPHome .VPHero .name {
+  font-family: 'Playfair Display', Georgia, 'Songti SC', serif;
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 58px;
+  letter-spacing: -0.01em;
   /* 流动的渐变标题 */
   background-size: 220% auto;
   animation: hero-shimmer 9s ease-in-out infinite alternate;
   filter: drop-shadow(0 6px 28px rgba(139, 109, 235, 0.35));
+}
+@media (min-width: 640px) {
+  .VPHome .VPHero .name {
+    font-size: 68px;
+    line-height: 80px;
+  }
 }
 :root {
   --vp-home-hero-name-background: linear-gradient(110deg, #6d45c9 0%, #4330a6 25%, #c2418f 50%, #d9822b 75%, #6d45c9 100%);
@@ -139,9 +160,8 @@
     line-height: 72px;
   }
   .VPHome .VPHero .name {
-    font-size: 84px;
-    line-height: 92px;
-    letter-spacing: -0.03em;
+    font-size: 92px;
+    line-height: 104px;
   }
 }
 .VPHome .VPHero .text {

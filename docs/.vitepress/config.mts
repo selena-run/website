@@ -28,6 +28,12 @@ export default withMermaid(
       ['meta', { property: 'og:image', content: `${SITE_URL}/screenshots/main-dark.png` }],
       ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ],
+    // 首页大标题的字体提前下载,免得先用后备字体显示、再跳一下
+    transformHead({ assets, pageData }) {
+      if (pageData.frontmatter.layout !== 'home') return
+      const font = assets.find((a) => /playfair-display-latin-500-normal.*\.woff2$/.test(a))
+      if (font) return [['link', { rel: 'preload', href: font, as: 'font', type: 'font/woff2', crossorigin: '' }]]
+    },
     // .research/ 是调研用的源码副本,不在 docs/ 下,本来就不会被扫到;这里排除的是 README 之类的站内说明
     srcExclude: ['**/README.md'],
 
