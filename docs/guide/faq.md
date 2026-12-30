@@ -14,11 +14,11 @@ Selena 本身免费开源(Apache License 2.0)。AI 的用量走你自己的 API 
 
 ## 有安装包吗?
 
-目前**没有**发布安装包。可以用[安装脚本](./install#用脚本安装)在本机构建并安装。仓库里有 macOS 的打包脚本,可以自己打一个 .app。
+有,见[下载安装包](./install#下载安装包)。macOS 安装包没有 Apple 的签名证书,第一次打开要手动放行;介意的话可以用[安装脚本](./install#用脚本安装)在本机构建。
 
 ## 支持哪些平台?
 
-macOS(Apple Silicon)是主力平台;Linux 能跑(开发和自动化测试就在 Linux 上);Windows 有打包配置但没测过。
+macOS(Apple Silicon)是主力平台;Linux 能跑(开发和自动化测试就在 Linux 上);Windows 有打包配置但没测过,还没有安装包。
 
 ## 会读写我的 `~/.claude` 吗?
 

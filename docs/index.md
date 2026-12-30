@@ -8,8 +8,8 @@ hero:
   tagline: <span class="nowrap">支持 AI 编程、</span><span class="nowrap">日程管理</span><span class="nowrap">和 AI 助理</span><span class="hero-note"><span class="nowrap">快捷键兼顾现代编辑器</span><span class="nowrap">和 Emacs 用户的习惯</span></span>
   actions:
     - theme: brand
-      text: 快速开始
-      link: /guide/install
+      text: 下载
+      link: '#download'
     - theme: alt
       text: 功能一览
       link: /features
@@ -110,9 +110,18 @@ showcase:
   <SkinStrip />
 </section>
 
+<section id="download" class="home-section">
+  <header v-reveal class="section-head">
+    <p class="section-eyebrow">下载</p>
+    <h2 class="section-title">下载<span class="grad-text">安装包</span></h2>
+    <p class="lead">macOS 安装包没有 Apple 的签名证书,第一次打开会被系统拦一下,放行步骤见 <a href="/guide/install#第一次打开被系统拦住">安装与运行</a>。官方插件源已经配好,装完在 设置 → 插件管理 里挑。</p>
+  </header>
+  <DownloadGrid />
+</section>
+
 <section class="home-section">
   <header v-reveal class="section-head">
-    <p class="section-eyebrow">快速开始</p>
+    <p class="section-eyebrow">从源码安装</p>
     <h2 class="section-title">一行命令<span class="grad-text">安装</span></h2>
     <p class="lead">脚本会下载源码,在你的机器上构建并安装,重复运行就是更新。需要 Node.js ≥ 22.22.2、npm、git 和约 6 GB 磁盘空间。macOS(Apple Silicon)是主力平台,Linux 能跑。</p>
   </header>

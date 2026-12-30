@@ -5,7 +5,7 @@
 #   curl -fsSL https://selena.run/install.sh | sh -s -- --mirror      # 国内网络
 #   curl -fsSL https://selena.run/install.sh | sh -s -- --uninstall
 #
-# 为什么是本机构建:Selena 还没有发布安装包(没有 Apple 开发者证书,打好的包拷到别的 Mac 上会被拦)。
+# 也有现成的安装包:https://selena.run/guide/install 。没有 Apple 开发者证书,安装包第一次打开要手动放行;本机构建的不用。
 #
 # 这个脚本不用 sudo、不装系统依赖、不改 shell 配置。写入的位置:
 #   源码和构建缓存   ~/.local/share/selena-src

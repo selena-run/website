@@ -6,6 +6,7 @@ import './style.css'
 import FeatureShowcase from './components/FeatureShowcase.vue'
 import FeatureGrid from './components/FeatureGrid.vue'
 import HomeBasics from './components/HomeBasics.vue'
+import DownloadGrid from './components/DownloadGrid.vue'
 import SkinStrip from './components/SkinStrip.vue'
 import Shot from './components/Shot.vue'
 import HomeSky from './components/HomeSky.vue'
@@ -43,6 +44,7 @@ export default {
     app.component('FeatureShowcase', FeatureShowcase)
     app.component('FeatureGrid', FeatureGrid)
     app.component('HomeBasics', HomeBasics)
+    app.component('DownloadGrid', DownloadGrid)
     app.component('SkinStrip', SkinStrip)
     app.component('Shot', Shot)
     app.component('Mermaid', Mermaid)
