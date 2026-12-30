@@ -44,7 +44,7 @@ curl -fsSL https://selena.run/install.sh | sh -s -- --mirror
 | Linux 应用 | `~/.local/opt/selena`,命令是 `~/.local/bin/selena` |
 
 - **更新**:重新运行同一条命令。Selena 开着的话,macOS 上会先退出、装完再打开。
-- **装指定版本**:默认装[最新的发布版本](https://github.com/selena-run/selena/releases)。要别的版本,命令末尾改成 `sh -s -- --ref=<tag 或分支>`,比如 `--ref=main`。
+- **装指定版本**:默认装[最新的发布版本](https://github.com/selena-run/selena/releases),还没有发布版本时装 `main`。要别的版本,命令末尾改成 `sh -s -- --ref=<tag 或分支>`,比如 `--ref=main`。
 - **卸载**:命令末尾改成 `sh -s -- --uninstall`,对话、待办等数据会保留。
 - **已经有一份自己打包的 Selena**:脚本会先问你要不要替换。
 
