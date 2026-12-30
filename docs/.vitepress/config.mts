@@ -58,7 +58,7 @@ export default withMermaid(
             ],
           },
           {
-            text: '和 AI 一起干活',
+            text: 'AI 对话',
             items: [
               { text: '对话', link: '/guide/chat' },
               { text: '权限与安全确认', link: '/guide/permissions' },

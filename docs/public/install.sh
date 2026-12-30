@@ -190,7 +190,7 @@ install_linux() {
 [Desktop Entry]
 Type=Application
 Name=Selena
-Comment=和 AI 一起干活的桌面工作台
+Comment=AI 桌面工作台
 Exec="$dest/selena" %U
 Icon=$dest/icon.png
 Terminal=false

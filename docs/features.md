@@ -4,11 +4,11 @@ outline: [2, 3]
 
 # 功能一览
 
-Selena 是一个和 AI 一起干活的桌面工作台:左边和 AI 对话,右边是代码、Git、终端和预览;另有一位助理管你的待办和提醒。默认引擎是 Anthropic 官方的 Claude Agent SDK,本机也能换成 OpenAI 的 Codex。
+Selena 是一个 AI 桌面工作台。默认用 Claude Code,也可换成 Codex。对话、编辑器、Git、终端和预览在一个窗口里,另有助理管待办和提醒。
 
 <Shot src="/screenshots/main.png" alt="Selena 主界面" caption="主界面" />
 
-## 和 AI 一起干活
+## AI 对话
 
 ### 看得见的对话
 
