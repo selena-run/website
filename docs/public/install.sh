@@ -15,7 +15,7 @@
 #
 # 环境变量:
 #   SELENA_REPO     源码仓库,默认 https://github.com/selena-run/selena.git
-#   SELENA_REF      分支或 tag,默认 main
+#   SELENA_REF      分支或 tag,默认最新的发布版本
 #   SELENA_SRC      源码目录
 #   SELENA_PREFIX   Linux 安装前缀,默认 ~/.local
 #   SELENA_YES=1    同 --yes
@@ -23,7 +23,7 @@
 set -eu
 
 REPO="${SELENA_REPO:-https://github.com/selena-run/selena.git}"
-REF="${SELENA_REF:-main}"
+REF="${SELENA_REF:-}"   # 空 = 最新的发布版本,见 resolve_ref
 PREFIX="${SELENA_PREFIX:-$HOME/.local}"
 SRC="${SELENA_SRC:-$HOME/.local/share/selena-src}"
 YES="${SELENA_YES:-0}"
@@ -47,7 +47,7 @@ usage() {
   cat <<'EOF'
 用法: install.sh [选项]
   --mirror      npm 和 Electron 走 npmmirror.com 镜像(国内网络)
-  --ref=<名字>  装指定的分支或 tag(默认 main)
+  --ref=<名字>  装指定的分支或 tag(默认最新的发布版本)
   --yes         不询问,直接继续
   --uninstall   卸载程序和源码,保留对话、待办等数据
   --help        显示这段说明
@@ -121,6 +121,17 @@ check_existing() {
   fi
 }
 
+# 没指定就装最新的发布版本(vX.Y.Z 里最大的那个);仓库还没有发布过才用 main。
+resolve_ref() {
+  [ -z "$REF" ] || return 0
+  tags=$(git ls-remote --tags --refs "$REPO" 'v*') ||
+    die "连不上源码仓库:$REPO" "检查网络后重试;需要代理的话先设好 https_proxy。"
+  latest=$(printf '%s\n' "$tags" | sed -n 's|^.*refs/tags/v\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$|\1|p' |
+    sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1)
+  REF="${latest:+v$latest}"
+  REF="${REF:-main}"
+}
+
 fetch_source() {
   if [ -e "$SRC" ]; then
     [ -e "$MARK" ] || die "$SRC 已经存在,但不是这个脚本建的" "换个目录:SELENA_SRC=<目录>,或者先把它移走。"
@@ -132,7 +143,7 @@ fetch_source() {
     git -C "$SRC" checkout --quiet --detach FETCH_HEAD
   else
     say "下载源码($REF)"
-    git clone --quiet --depth 1 --branch "$REF" "$REPO" "$SRC"
+    git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$REF" "$REPO" "$SRC"
     : >"$MARK"
   fi
   note "版本 $(git -C "$SRC" log -1 --format='%h  %cd' --date=short)"
@@ -270,6 +281,7 @@ main() {
   if [ "$ACTION" = uninstall ]; then uninstall; exit 0; fi
   check_deps
   check_existing
+  resolve_ref
   fetch_source
   build
   : >"$APP_MARK"
