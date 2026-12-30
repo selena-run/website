@@ -1,8 +1,12 @@
+---
+description: Selena 内置的 Monaco 编辑器:代码导航、跳转定义与引用,以及各语言的语言服务器怎么安装。
+---
+
 # 代码编辑器与语言服务
 
 右侧面板默认开的就是「代码」:左边文件树,右边 Monaco 编辑器(和 VS Code 同一个编辑器内核)。
 
-<Shot src="/screenshots/editor.png" alt="代码编辑器与文件树" />
+<Shot name="editor" alt="代码编辑器与文件树" />
 
 ## 编辑器
 
@@ -18,7 +22,7 @@
 | 在内嵌浏览器里渲染这个页面 | `.html` 文件才有,见 [终端与预览](./terminal-preview#本地-html-预览) |
 | 对话气泡图标 | **把这个文件递给当前对话**:附加到输入框、光标移过去,你接着打字说要怎么改 |
 
-- 编辑器里的查找在 <kbd>⌃S</kbd> 上(emacs 习惯);Monaco 原来的 <kbd>⌘F</kbd> 让给了「在这一屏里找」。
+- 编辑器里的查找在 <kbd>⌃S</kbd> 上:列出这个文件里的全部命中,边打边筛,上下选;Monaco 原来的 <kbd>⌘F</kbd> 让给了「在这一屏里找」。
 - <span class="ui-path">设置 → 编辑器</span>:自动保存、字号与换行。
 - 编辑器在磁盘上的文件被别人(比如 AI)改掉时会提示,不会静默覆盖。
 
@@ -28,7 +32,7 @@
 |---|---|---|
 | 跳到定义(<kbd>⌘</kbd> 点一下、<kbd>F12</kbd> 也行) | <kbd>⌥.</kbd> | <kbd>Alt+.</kbd> |
 | 回到刚才那儿 | <kbd>⌥,</kbd> | <kbd>Alt+,</kbd> |
-| 再跳回去 | <kbd>⌥/</kbd> | <kbd>Alt+/</kbd> |
+| 再跳回去 | <kbd>⌃⌥,</kbd> | <kbd>Alt+/</kbd> |
 | 找引用 | <kbd>⌥⇧/</kbd> | <kbd>Alt+Shift+/</kbd> |
 | 改名(所有用到的地方一起改) | <kbd>⌥⇧R</kbd> | <kbd>Alt+Shift+R</kbd> |
 | 在当前文件里跳符号 | <kbd>⌥M</kbd> <kbd>j</kbd> <kbd>s</kbd> | <kbd>Ctrl+M</kbd> <kbd>j</kbd> <kbd>s</kbd> |

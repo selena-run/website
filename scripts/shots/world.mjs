@@ -574,3 +574,119 @@ export function tasksSeed() {
     ]
   }
 }
+
+// ── 待办清单 / 周看板 ────────────────────────────────────────────────────────
+
+/**
+ * 看板图里的「现在」:一个没有节假日的周二上午。渲染层用 page.clock 钉在这一刻(见 take-shots 的 pinClock),
+ * 否则周末截出来的看板是空的,赶上假期还会多一列灰底。
+ */
+export const BOARD_NOW = new Date(2027, 0, 12, 10, 50, 0, 0)
+
+export const schedSeed = () => ({
+  projects: [
+    { tag: '结账改版', color: '#5b7fd6' },
+    { tag: '稳定性', color: '#3f9e8a' },
+    { tag: '官网', color: '#c0803a' }
+  ],
+  byTitle: {},
+  workSpans: [
+    { start: 570, end: 720 },
+    { start: 810, end: 1110 }
+  ]
+})
+
+/** 带估时、项目、优先级、跨天、「等别人」的一周。`day(n)`:n=0 是 BOARD_NOW 那天;不给钟点 = 只排到那一天。 */
+export function boardTasksSeed() {
+  const day = (n, h = 0, m = 0) => {
+    const d = new Date(BOARD_NOW)
+    d.setDate(d.getDate() + n)
+    d.setHours(h, m, 0, 0)
+    return d.toISOString()
+  }
+  let rank = 0
+  const t = (id, title, project, effortMin, extra = {}) => ({
+    id,
+    title,
+    state: 'TODO',
+    tags: [],
+    ...(project ? { userTags: [project] } : {}),
+    ...(effortMin ? { effortMin } : {}),
+    rank: (rank += 1000),
+    recurrence: null,
+    createdAt: day(-4, 10),
+    source: { kind: 'manual' },
+    ...extra
+  })
+  return {
+    version: 1,
+    workflow: WORKFLOW,
+    clocks: [
+      { id: 'c1', taskId: 'b5', start: day(0, 9, 35), end: day(0, 10, 5) },
+      { id: 'c2', taskId: 'b3', start: day(0, 10, 5), end: day(0, 10, 45) }
+    ],
+    tasks: [
+      t('b1', '梳理优惠码规则', '结账改版', 120, { state: 'DONE', scheduled: day(-1), closedAt: day(-1, 11, 40) }),
+      t('b2', '修复移动端购物车按钮错位', '结账改版', 60, { state: 'DONE', scheduled: day(-1), closedAt: day(-1, 15, 10) }),
+      t('b3', '购物车加优惠码输入框', '结账改版', 180, { scheduled: day(0), priority: 'A' }),
+      t('b4', '评审结账页新设计稿', '结账改版', 60, { scheduled: day(0, 15), pinned: true }),
+      t('b5', '看一眼依赖更新', '稳定性', 30, {
+        scheduled: day(0),
+        state: 'DONE',
+        closedAt: day(0, 10, 5)
+      }),
+      t('b14', '回复上周的三条反馈', '官网', 60, { scheduled: day(0) }),
+      t('b15', '每周巡检证书和备份', '稳定性', 60, {
+        scheduled: day(1),
+        recurrence: { every: 1, unit: 'week', from: 'scheduled' }
+      }),
+      t('b6', '优惠码的后端校验和限次', '结账改版', 180, { scheduled: day(1), priority: 'A' }),
+      t('b7', '商品图懒加载', '官网', 120, { scheduled: day(1) }),
+      t('b8', '结账页联调', '结账改版', 540, { scheduled: day(2), spanDays: 2 }),
+      t('b16', '补结账流程的端到端测试', '稳定性', 120, { scheduled: day(2) }),
+      t('b9', '整理发版说明', '官网', 60, { scheduled: day(3), deadline: day(3, 18) }),
+      t('b10', '慢查询排查', '稳定性', 180),
+      t('b11', '续订域名 acme-shop.example', '稳定性', 30, { deadline: day(8, 12) }),
+      t('b12', '首页文案改一版', '官网', 90),
+      t('b13', '等支付网关开通测试账号', '结账改版', 0, { waiting: true, notes: '申请已经发出,对方说两个工作日内回复。' })
+    ]
+  }
+}
+
+// ── 交给助理盯着的事(「规矩」)──────────────────────────────────────────────
+
+const rule = (id, text, trigger, action, extra = {}) => ({
+  id, text, trigger, action, enabled: true, cooldownMin: 60, source: 'user', createdAt: dayAt(-6, 10), ...extra
+})
+const pad2 = (n) => String(n).padStart(2, '0')
+
+/** 助理面板图用:一条此刻刚好到点的规矩,runRules 一跑就挂进「需要你关注」。 */
+export function rulesDueNow() {
+  const d = new Date()
+  return [
+    rule('r-due', '每天看一眼线上报错', { kind: 'at', at: `${pad2(d.getHours())}:${pad2(d.getMinutes())}` },
+      { kind: 'attention', title: '看一眼线上报错', meta: '你交给我每天提醒的' })
+  ]
+}
+
+/** 设置页图用:三种触发 / 三种动作各一条。今天的都标成跑过了 —— 截图时不真的触发。 */
+export function rulesList() {
+  const d = new Date()
+  const today = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
+  return {
+    rules: [
+      rule('r-brief', '每个工作日早上把昨天的进展和今天要做的事理一遍', { kind: 'at', at: '09:30' },
+        { kind: 'ask_butler', ask: '看一遍昨天做完的和今天排的待办,理成三五句话' }, { window: { days: [1, 2, 3, 4, 5] } }),
+      rule('r-week', '每周五 18:30 提醒我写周报', { kind: 'at', at: '18:30' }, { kind: 'attention', title: '写周报' }, { window: { days: [5] } }),
+      rule('r-clock', '工作时间里连续 10 分钟没在计时就提醒我', { kind: 'when', signal: 'task_running', test: { op: 'off' }, forMin: 10 },
+        { kind: 'notify', title: '还没开始计时' }, { window: { workHours: true } }),
+      rule('r-over', '逾期的事攒到 3 条就告诉我', { kind: 'when', signal: 'overdue', test: { op: 'atLeast', n: 3 }, forMin: 0 },
+        { kind: 'attention', title: '有几件事逾期了' })
+    ],
+    ruleStates: {
+      'r-brief': { lastFireKey: today, lastFiredAt: dayAt(0, 9, 30), fires: 4 },
+      'r-week': { lastFiredAt: dayAt(-5, 18, 30), fires: 1 },
+      'r-clock': { lastFiredAt: dayAt(-1, 15, 20), fires: 6 }
+    }
+  }
+}

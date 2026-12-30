@@ -13,16 +13,28 @@ npm run preview
 
 | 路径 | 内容 |
 |---|---|
-| `docs/index.md` | 首页(hero、特性卡片、左文右图的 showcase、皮肤、快速开始) |
+| `docs/index.md` | 首页(hero、左文右图的 showcase、特性卡片、皮肤、快速开始) |
 | `docs/features.md` | 功能一览 |
 | `docs/guide/` | 使用文档 |
 | `docs/plugins/index.md` | 装插件与插件源 |
 | `docs/plugins/develop.md` | **自动生成**,不要手改 —— 见下文 |
-| `docs/public/screenshots/` | 产品截图 |
+| `docs/public/screenshots/` | 产品截图(WebP,**自动生成**) —— 见下文 |
+| `docs/public/og.jpg` | 分享链接时的预览图(自动生成) |
 | `docs/public/registry/v1/` | 官方插件源:索引和插件包,见下文 |
 | `docs/public/install.sh` | 安装脚本,线上地址 `https://selena.run/install.sh` |
 | `docs/.vitepress/theme/` | 主题:品牌色、`<Shot>` 截图框、`<FeatureShowcase>`、`<SkinStrip>` |
-| `scripts/shots/` | 截图脚本(在隔离的 e2e 环境里起 Selena,虚构项目 acme-shop) |
+| `scripts/shots/` | 截图脚本(在隔离的 e2e 环境里起 Selena,虚构项目 acme-shop),原图在 `png/` |
+
+## 截图
+
+```bash
+node scripts/shots/take-shots.mjs   # 截图,写到 scripts/shots/png/(步骤见文件头)
+npm run images                      # 转成 WebP(1440 宽和原宽各一份),并重新生成 og.jpg
+```
+
+产品截图统一用「倒影」外观的深色,只有皮肤展示区那六张各用各的(脚本里的 `LOOK`)。原图不发布,站点只用 WebP。页面里写 `<Shot name="chat" alt="…" />`,宽高和两档地址由 `docs/.vitepress/theme/shots.json` 提供(也是 `npm run images` 生成的)。
+
+每页的描述写在 frontmatter 的 `description` 里,搜索结果和分享卡片都用它。
 
 ## 公开仓库地址
 
@@ -65,3 +77,7 @@ npm run build && npm run scan
 ## 文案约定
 
 遵守 Selena 的名词表:助理(不是秘书/管家/助手)、待办(不是任务)、对话、节点 / 引擎 / 账号、待裁决、需要你关注、通知、助理面板。可以说「基于 Claude Agent SDK」「Powered by Claude」,不要把 Selena 叫成 Claude Code。
+
+## 许可
+
+本仓库的内容按 [Apache License 2.0](LICENSE) 授权。Playfair Display 字体按 SIL OFL 1.1(见 `docs/.vitepress/theme/fonts/playfair-display-LICENSE.txt`),插件包里的第三方内容按包内各自的许可。

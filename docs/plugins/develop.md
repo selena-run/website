@@ -1,3 +1,7 @@
+---
+description: 写一个 Selena 插件:清单、会话工具、设置页、助理数据来源、命令策略、外观插件和打包发布。
+---
+
 <!--
   自动生成,不要手改。来源:Selena 仓库(030525d6)的 PLUGINS.md。
   改内容请改 Selena 仓库里的 PLUGINS.md,然后在本站跑 npm run sync。

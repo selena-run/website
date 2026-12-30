@@ -1,8 +1,12 @@
+---
+description: Selena 的主对话:时间线、输入框、中断与回退、分叉、看每一轮的 diff、额度用完自动续跑和上下文压缩。
+---
+
 # 对话
 
-主对话是 Selena 的核心:你说要什么,AI 在你的项目目录里读代码、改文件、跑命令,每一步都显示在时间线上。默认引擎是官方的 [Claude Agent SDK](https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk)(Claude Code 作为库),所以 Claude Code 能做的事,这里都能做。本机也可以把项目切到 Codex 引擎,时间线和权限卡不变,差别见 [节点 · 引擎 · 账号](./nodes#引擎-claude-code-与-codex)。
+主对话是 Selena 的核心:你说要什么,AI 在你的项目目录里读代码、改文件、跑命令,每一步都显示在时间线上。默认引擎是官方的 [Claude Agent SDK](https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk)(Claude Code 作为库),所以 Claude Code 能做的事,这里都能做。也可以把项目切到 Codex 引擎,时间线和权限卡不变,差别见 [节点 · 引擎 · 账号](./nodes#引擎-claude-code-与-codex)。
 
-<Shot src="/screenshots/chat.png" alt="对话时间线:工具调用、diff 与步骤清单" />
+<Shot name="chat" alt="对话时间线:工具调用、diff 与步骤清单" />
 
 ## 对话标签
 
@@ -77,6 +81,8 @@
 
   执行前会列出受影响的文件让你确认。改写某条提问,等于「分叉对话并回退代码」。
 
+Codex 的对话也能分叉和回退,有两点不同:分叉只能从一整轮的结尾切开;回退代码靠每轮开头拍的工作区快照,所以项目要是 git 仓库。
+
 ### 看这一轮改了什么
 
 在 git 项目里,每一轮开始和结束时 Selena 各给工作区拍一张快照。这一轮结束后,改动清单里的「逐块看这一轮的 diff →」打开一个弹窗:
@@ -110,7 +116,3 @@ AI 起的后台命令、子代理等跑完或有新动静时,时间线里出现�
 ## 通知
 
 标题栏的铃铛是**通知**:待办完成、预览报错、服务状态等事后记录。打开铃铛就算「看过了」;还挂在助理「需要你关注」里的条目会继续标「待处理」。和助理的「需要你关注」的区别见 [助理](./butler#三种提醒)。
-
-## 发布网页(Artifact)
-
-主对话里,AI 可以把一份 HTML / Markdown 发布成 claude.ai 上的私有网页(默认只有你自己能看)。**每次发布都弹权限卡**,标题「发布网页」。这是 Selena 里**唯一会把本机文件内容主动传出去**的功能,所以它从不自动放行。

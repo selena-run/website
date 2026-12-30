@@ -1,3 +1,7 @@
+---
+description: 用一条命令从源码构建并安装 Selena:平台支持、前置依赖、更新与卸载、从源码跑和打包。
+---
+
 # 安装与运行
 
 Selena 还没有发布安装包,要在你自己的机器上从源码构建。只是想用,跑安装脚本就行;想改代码,看 [从源码跑](#从源码跑)。
@@ -31,7 +35,7 @@ curl -fsSL https://selena.run/install.sh | sh
 curl -fsSL https://selena.run/install.sh | sh -s -- --mirror
 ```
 
-脚本依次检查依赖、下载源码、构建、安装。它不用 sudo,也不装系统依赖,缺什么会告诉你怎么装。写入的位置:
+脚本依次检查依赖、下载源码、构建、安装。时间主要花在下载和构建上,Linux arm64 上实测全新安装约 4 分半,网络慢会更久。它不用 sudo,也不装系统依赖,缺什么会告诉你怎么装。写入的位置:
 
 | 内容 | 位置 |
 |---|---|
@@ -40,7 +44,7 @@ curl -fsSL https://selena.run/install.sh | sh -s -- --mirror
 | Linux 应用 | `~/.local/opt/selena`,命令是 `~/.local/bin/selena` |
 
 - **更新**:重新运行同一条命令。Selena 开着的话,macOS 上会先退出、装完再打开。
-- **装指定版本**:命令末尾改成 `sh -s -- --ref=<分支或 tag>`。
+- **装指定版本**:默认装[最新的发布版本](https://github.com/selena-run/selena/releases)。要别的版本,命令末尾改成 `sh -s -- --ref=<tag 或分支>`,比如 `--ref=main`。
 - **卸载**:命令末尾改成 `sh -s -- --uninstall`,对话、待办等数据会保留。
 - **已经有一份自己打包的 Selena**:脚本会先问你要不要替换。
 

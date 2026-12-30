@@ -1,12 +1,16 @@
+---
+description: 关于 Selena 的常见问题:和 Claude Code 的关系、费用、平台支持、隔离与安全、插件。
+---
+
 # 常见问题
 
 ## Selena 和 Claude Code 是什么关系?
 
-Selena 默认的引擎是 Anthropic 官方的 Claude Agent SDK(SDK 里带着 Claude Code 的运行时),在它上面做了一整套桌面界面、权限分级、助理和待办。本机也可以换成 OpenAI 的 Codex 命令行当引擎,见 [节点 · 引擎 · 账号](./nodes)。Selena 是独立的开源项目,**不是 Anthropic 或 OpenAI 的产品**,也不是 Claude Code 或 Codex 的官方客户端。
+Selena 默认的引擎是 Anthropic 官方的 Claude Agent SDK(SDK 里带着 Claude Code 的运行时),在它上面做了一整套桌面界面、权限分级、助理和待办。也可以换成 OpenAI 的 Codex 命令行当引擎,见 [节点 · 引擎 · 账号](./nodes)。Selena 是独立的开源项目,**不是 Anthropic 或 OpenAI 的产品**,也不是 Claude Code 或 Codex 的官方客户端。
 
 ## 要花钱吗?
 
-Selena 本身免费开源(Apache License 2.0)。AI 的用量走你自己的 Claude 订阅或 API 网关(用 Codex 的话是 OpenAI 的 API key 或 Codex 自己的登录),见 [登录与账号](./login)。用 Claude 订阅驱动第三方应用是否合规,以 Anthropic 当前的条款为准,请自行确认。
+Selena 本身免费开源(Apache License 2.0)。AI 的用量走你自己的 API key、网关或 Claude 订阅(用 Codex 的话是 OpenAI 的 API key 或 Codex 自己的登录),见 [登录与账号](./login)。Anthropic 要求第三方应用使用 API key。用订阅登录可能不被允许,账号可能因此受限,请先阅读[当前条款](https://code.claude.com/docs/en/legal-and-compliance)。
 
 ## 有安装包吗?
 

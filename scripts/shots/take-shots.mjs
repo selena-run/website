@@ -18,7 +18,12 @@
 //   node scripts/shots/take-shots.mjs                 # 全部
 //   SHOTS=main,git node scripts/shots/take-shots.mjs  # 只截点名的几张(名字 = 输出文件名去掉 .png)
 //
-//   产物:docs/public/screenshots/*.png(2 倍像素,窗口 1440×900 逻辑像素)。
+//   产物:scripts/shots/png/*.png(2 倍像素,窗口 1440×900 逻辑像素)。这是原图,不发布;
+//   截完跑 `npm run images` 转成站点用的 WebP。
+//
+// ── 外观 ────────────────────────────────────────────────────────────────────
+//
+//   站点截图统一用「倒影」外观的深色(见 LOOK);皮肤展示区的 skin-* 六张是例外,每套皮浅、深各一张。
 //
 // ── 在 Mac 上截(公开截图以这个为准)────────────────────────────────────────
 //
@@ -59,7 +64,7 @@ const HP = join(HERE, '..', '..')
 const SELENA_REPO = resolve(HP, process.env.SELENA_REPO ?? '../selena')
 // SHOTS_OS / SHOTS_OUT:在 Mac 上截时源码树和产物放在别处(见文件头「在 Mac 上截」)
 const OS = resolve(HP, process.env.SHOTS_OS ?? join('.research', 'os'))
-const OUT = resolve(HP, process.env.SHOTS_OUT ?? join('docs', 'public', 'screenshots'))
+const OUT = resolve(HP, process.env.SHOTS_OUT ?? join('scripts', 'shots', 'png'))
 // macOS:截的是**系统级的真实窗口**(screencapture -l),毛玻璃、红黄绿灯、圆角、助理面板都是原样的。
 // 这要求窗口真的上屏 —— harness 在 mac 上默认走后台(不上屏),这里改成前台。
 const MAC = process.platform === 'darwin'
@@ -106,7 +111,7 @@ const PID = 'pAcme'
  * 一个新世界:profile(launchApp 复用它)+ profile 里的 acme-shop 仓库 + 种子。
  * profile 名必须是 `selena-e2e-*`:harness 的收尾清理按这个名字认临时目录。
  */
-function world({ skinId = 'selena', theme = 'light', withLog = true, butlerOver = {}, skinSrc = null } = {}) {
+function world({ skinId = 'selena', theme = 'light', withLog = true, butlerOver = {}, skinSrc = null, iconTheme = '', seedOver = {} } = {}) {
   // realpath:mac 的 tmpdir 是 /var/folders/…,而 /var 是指向 /private/var 的软链 —— git 报的仓库根是
   // 真实路径,和项目目录对不上,Git 面板就会多出一条「仓库根不是项目目录」并把两条临时路径印出来。
   const profile = trackTemp(mkdtempSync(join(realpathSync(tmpdir()), 'selena-e2e-')))
@@ -145,6 +150,7 @@ function world({ skinId = 'selena', theme = 'light', withLog = true, butlerOver 
     'selena-state.json': {
       version: 1,
       skinId,
+      iconTheme,
       theme,
       tabs: [
         {
@@ -159,14 +165,15 @@ function world({ skinId = 'selena', theme = 'light', withLog = true, butlerOver 
         }
       ],
       activeTabId: TAB
-    }
+    },
+    ...seedOver
   }
   mkdirSync(join(profile, 'Selena'), { recursive: true })
   return { profile, repo, seed }
 }
 
 /**
- * 皮肤图清单。`shot` = 公开文件名(screenshots/skin-<shot>.png,和 SkinStrip.vue 的 id 对应);
+ * 皮肤图清单。`shot` = 公开文件名(浅色 skin-<shot>、深色 skin-<shot>-dark,和 SkinStrip.vue 的 id 对应);
  * `name` = 风格包里的显示名,运行时拿它去 SELENA_REPO 的插件清单里找真正的插件和皮 id。null = 内置皮。
  */
 const SKIN_SHOTS = [
@@ -242,7 +249,7 @@ async function launch(opts = {}) {
   const w = world(opts)
   lastRepo = w.repo
   // mac 上不强制 2 倍:Retina 屏本来就是 2 倍,截的是系统窗口,强设反而和屏幕对不上
-  const L = await H.launchApp({ seed: w.seed, profile: w.profile, dpr: MAC ? undefined : 2, noThrottle: true })
+  const L = await H.launchApp({ seed: w.seed, profile: w.profile, dpr: MAC ? undefined : 2, noThrottle: true, macKeys: true })
   const { app, page } = L
   curApp = app
   // 深色图:mac 的毛玻璃跟的是窗口的系统外观,不跟应用主题 —— 系统是浅色时,深色主题的半透明色叠在浅色毛玻璃上,
@@ -381,20 +388,6 @@ async function openEditor(page, rels = []) {
 
 // ── 场景 ────────────────────────────────────────────────────────────────────
 
-/** 主界面:左边会话滚到「改文件 + 跑测试」那一段,右边编辑器开着 cart.ts。 */
-async function mainScene(name, opts = {}) {
-  const L = await launch(opts)
-  const { page } = L
-  try {
-    await page.waitForSelector('.chat__body .msg--user', { timeout: 15_000 })
-    await openEditor(page, ['src/cart.ts'])
-    await scrollChatTo(page, 'money.ts+', 60)
-    await save(page, name)
-  } finally {
-    await L.app.close()
-  }
-}
-
 /**
  * 皮肤图:「开发」布局预设(会话 + 编辑器 + 工具条)+ 弹出助理。
  */
@@ -417,17 +410,32 @@ async function skinScene(name, opts) {
   }
 }
 
+/** 站点截图的统一外观。皮是外观插件,找插件的规则和皮肤图一样。 */
+const LOOK = '倒影'
+async function launchLook(opts) {
+  const { src, skinId } = findSkinPlugin(LOOK)
+  const L = await launch({ theme: 'dark', iconTheme: 'material', skinId, skinSrc: src, ...opts })
+  try {
+    await assertSkin(L.page, skinId)
+  } catch (e) {
+    await L.app.close().catch(() => {})
+    throw e
+  }
+  return L
+}
+
 /** 一个场景:起应用 → fn → 关。场景之间互不干扰(每次都是新 profile、新仓库)。 */
 async function scene(name, opts, fn) {
   if (!want(name)) return
-  const L = await launch(opts)
+  let L
   try {
+    L = await launchLook(opts)
     await fn(L)
   } catch (e) {
     failed.push(`${name}: ${e.message.split('\n')[0]}`)
     console.error(`✗ ${name}:`, e)
   } finally {
-    await L.app.close().catch(() => {})
+    await L?.app.close().catch(() => {})
   }
 }
 const failed = []
@@ -511,7 +519,15 @@ async function saveWithButler(L, name) {
 
 // ── 场景 ────────────────────────────────────────────────────────────────────
 
-if (want('main')) await mainScene('main').catch((e) => failed.push(`main: ${e.message}`))
+// 主界面:左边会话滚到「改文件 + 跑测试」那一段,右边编辑器开着 cart.ts。首屏大图和分享图都用它。
+await scene('main', {}, async ({ page }) => {
+  await page.waitForSelector('.chat__body .msg--user', { timeout: 15_000 })
+  await openEditor(page, ['src/cart.ts'])
+  await scrollChatTo(page, 'money.ts+', 60)
+  await save(page, 'main')
+})
+
+const COMPACT = [1200, 750]
 
 // 会话时间线特写:不开右面板,窗口拉高,从步骤清单一直看到 mermaid。
 await scene('chat', { size: [1180, 1500] }, async ({ page }) => {
@@ -554,72 +570,146 @@ await scene('permission', {}, async ({ app, page }) => {
   await save(page, 'permission')
 })
 
-// Git 面板(magit 风格)。
-await scene('git', {}, async ({ page }) => {
-  await openEditor(page)
-  const ED = `.editor[data-project="${PID}"]`
-  await page.locator(`${ED} .editor__treemode-btn[title^="代码库管理"]`).click()
-  await page.waitForSelector('.gitpanel__magit', { timeout: 20_000 })
-  await page.locator('.gitpanel__magit').click()
-  await page.waitForSelector('.magit__row', { timeout: 20_000 })
-  await sleep(800)
-  // 在已暂存的 money.ts 上按 TAB 展开内联 diff(diff 小,下面的「未推送」提交还留在画面里;
-  // cart.ts 的 diff 太长,一展开就把提交挤出屏幕)。
-  for (const f of ['src/utils/money.ts']) {
-    const row = page.locator('.magit__row', { hasText: f }).first()
-    if (!(await row.count())) throw new Error(`找不到「${f}」行;现有行:${JSON.stringify(await page.locator('.magit__row').allInnerTexts())}`)
-    await row.click()
-    await page.keyboard.press('Tab')
-    await sleep(1000)
-  }
-  // 光标停回 Head 那行,别让高亮条压在 diff 上。
-  await page.locator('.magit__row').first().click()
-  await sleep(800)
-  await save(page, 'git')
-})
-
 // 代码编辑器 + 文件树:右面板铺满。
 await scene('editor', {}, async ({ page }) => {
-  await openEditor(page, ['src/components/CartSummary.tsx', 'src/coupons.ts'])
+  await openEditor(page, ['src/components/CartSummary.tsx', 'src/cart.ts'])
   // 右侧面板标签条上那颗「铺满右侧面板」按钮:编辑器占满主区域。
   await page.locator('[title^="铺满右侧面板"]').first().click()
   await sleep(1000)
   await save(page, 'editor')
 })
 
-// 助理面板展开。
-await scene('butler', {}, async (L) => {
+// 助理面板展开。种一条此刻到点的规矩,让「需要你关注」里有一件「交给她盯着」的事。
+await scene('butler', { size: [1200, 820], butlerOver: { rules: W.rulesDueNow() } }, async (L) => {
   const { app, page } = L
   await page.waitForSelector('.chat__body .msg--user', { timeout: 15_000 })
   // 背景:会话滚回开头(提问 + 步骤清单),干净些。
   await scrollChatTo(page, '给购物车加个优惠码', 8)
+  await page.evaluate(() => window.api.butler.runRules())
   await H.openDrawer(app, page)
   await sleep(1500)
   await saveWithButler(L, 'butler')
 })
 
-// 待办面板。
-await scene('tasks', {}, async ({ page }) => {
+// 设置 → 助理:交给她盯着的规矩清单。
+await scene('rules', { size: [1200, 750], butlerOver: W.rulesList() }, async ({ page }) => {
+  await H.openSettings(page, '助理')
+  const list = page.locator('.butler__rules')
+  await list.waitFor({ timeout: 10_000 })
+  await list.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+  await sleep(800)
+  await save(page, 'rules')
+})
+
+// 待办:清单和周看板。种子带估时 / 项目 / 优先级 / 跨天 / 「等别人」,渲染层的「现在」钉在一个普通的周二上午。
+// 窗口比主界面图小一圈(1200×750,宽高比一样):首页把图缩得更小,字才看得清。
+const BOARD = { size: COMPACT, seedOver: { 'tasks.json': W.boardTasksSeed(), 'task-sched.json': W.schedSeed() } }
+async function openTasks(page) {
+  await page.clock.setFixedTime(W.BOARD_NOW)
   await H.closeTasksStage(page)
   await page.locator('.titlebar__tasks').click()
   await page.waitForSelector('.tasks-stage:not(.is-hidden):not(.is-leaving) .tv-head', { timeout: 10_000 })
-  await sleep(1200)
+  await sleep(800)
+}
+await scene('tasks', BOARD, async ({ page }) => {
+  await openTasks(page)
+  // 时间栏底部那句「这一天采样器没有记录」是隔离环境才有的,窗口底边又正好切在它中间,不拍进去
+  await page.addStyleTag({ content: '.tc-note { visibility: hidden }' })
   await save(page, 'tasks')
 })
+await scene('board', BOARD, async ({ page }) => {
+  await openTasks(page)
+  await page.evaluate(() => document.querySelector('.tv-card')?.focus())
+  await page.keyboard.press('Shift+V')
+  await page.waitForSelector('.tp-board-wrap .tp-day', { timeout: 10_000 })
+  await page.getByRole('button', { name: '已完成' }).click() // 周一、周二做完的也摆出来
+  await sleep(1000)
+  await save(page, 'board')
+})
 
-// 每套皮肤一张(开发布局 + 弹出助理);再加默认皮肤的深色。
+// ── 键盘 ──
+// 前缀键在主进程的 before-input-event 上,page.keyboard(CDP)那条路到不了它,只能走 sendInputEvent。
+async function press(app, keyCode, code, modifiers = []) {
+  for (const type of ['keyDown', 'keyUp'])
+    await app.evaluate(({ BrowserWindow }, e) => BrowserWindow.getAllWindows()[0].webContents.sendInputEvent(e), { type, keyCode, code, modifiers })
+  await sleep(60)
+}
+const leader = (app) => press(app, 'm', 'KeyM', ['alt'])
+
+// Git 面板(magit):⌥M g s 开状态页,把两个文件的 diff 都展开。
+await scene('git', { size: COMPACT }, async ({ app, page }) => {
+  await openEditor(page)
+  await leader(app)
+  await press(app, 'g', 'KeyG')
+  await press(app, 's', 'KeyS')
+  await page.waitForSelector('.magit .mg-pane', { timeout: 20_000 })
+  await page.getByText('money.ts').last().waitFor({ timeout: 20_000 })
+  await sleep(800)
+  // 从下往上展开:先开下面的,上面那行的位置就不会被挤走。
+  for (const f of ['money.ts', 'cart.ts']) {
+    await page.locator('.magit .h-file', { hasText: f }).first().click()
+    await page.keyboard.press('Tab')
+    await sleep(900)
+  }
+  await save(page, 'git')
+})
+
+// 按下前缀键、停一下:键位提示从底下出来。
+await scene('whichkey', { size: COMPACT }, async ({ app, page }) => {
+  await openEditor(page, ['src/components/CartSummary.tsx'])
+  await scrollChatTo(page, '给购物车加个优惠码', 8)
+  await leader(app)
+  await page.waitForSelector('.whichkey__cols .whichkey__row', { timeout: 5_000 })
+  await sleep(500)
+  await save(page, 'whichkey')
+})
+
+// ⌥M b b:一个框里找标签、文件、历史对话。
+await scene('helm', { size: COMPACT }, async ({ app, page }) => {
+  await openEditor(page, ['src/components/CartSummary.tsx', 'src/coupons.ts'])
+  await scrollChatTo(page, '给购物车加个优惠码', 8)
+  await leader(app)
+  await press(app, 'b', 'KeyB')
+  await press(app, 'b', 'KeyB')
+  await page.waitForSelector('.helm .helm__list', { timeout: 5_000 })
+  await sleep(1200)
+  await save(page, 'helm')
+})
+
+// ⌥M /:在项目里按内容搜。
+await scene('helm-ag', { size: COMPACT }, async ({ app, page }) => {
+  await openEditor(page, ['src/components/CartSummary.tsx', 'src/coupons.ts'])
+  await scrollChatTo(page, '给购物车加个优惠码', 8)
+  await leader(app)
+  await press(app, '/', 'Slash')
+  await page.waitForSelector('.helm .helm__input', { timeout: 5_000 })
+  await page.keyboard.type('coupon')
+  await sleep(1500)
+  await save(page, 'helm-ag')
+})
+
+// 设置 → 插件管理:官方插件源里现有的插件(会真的去读 https://selena.run/registry/v1/index.json)。
+await scene('plugins', { size: COMPACT, seedOver: { 'plugin-market.json': { sources: [{ url: 'https://selena.run/registry/v1/index.json', enabled: true }] } } }, async ({ page }) => {
+  await H.openSettings(page, '插件管理')
+  await page.getByText('Kindle 看板').first().waitFor({ timeout: 20_000 })
+  await sleep(1000)
+  await save(page, 'plugins')
+})
+
+// 每套皮肤浅、深各一张(开发布局 + 弹出助理)。
 for (const { shot, name: skinName } of SKIN_SHOTS) {
-  const name = `skin-${shot}`
-  if (!want(name)) continue
-  try {
-    const opts = skinName ? findSkinPlugin(skinName) : { skinId: 'selena' }
-    if (opts.src) opts.skinSrc = opts.src
-    await skinScene(name, opts)
-  } catch (e) {
-    failed.push(`${name}: ${e.message.split('\n')[0]}`)
+  for (const theme of ['light', 'dark']) {
+    const name = theme === 'dark' ? `skin-${shot}-dark` : `skin-${shot}`
+    if (!want(name)) continue
+    try {
+      const opts = skinName ? findSkinPlugin(skinName) : { skinId: 'selena' }
+      if (opts.src) opts.skinSrc = opts.src
+      await skinScene(name, { ...opts, theme })
+    } catch (e) {
+      failed.push(`${name}: ${e.message.split('\n')[0]}`)
+    }
   }
 }
-if (want('main-dark')) await mainScene('main-dark', { theme: 'dark' }).catch((e) => failed.push(`main-dark: ${e.message}`))
 
 if (failed.length) {
   console.log('\n没截成的:\n  ' + failed.join('\n  '))

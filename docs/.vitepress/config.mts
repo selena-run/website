@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitepress'
+import { defineConfig, type HeadConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 
 // 公开仓库地址。导航栏的 GitHub 图标、文档里「看源码」的链接都从这里取,改完要再跑一次 `npm run sync`。
@@ -23,16 +23,30 @@ export default withMermaid(
       ['meta', { name: 'theme-color', content: '#6247c9' }],
       ['meta', { property: 'og:type', content: 'website' }],
       ['meta', { property: 'og:site_name', content: 'Selena' }],
-      ['meta', { property: 'og:title', content: 'Selena — AI 桌面工作台' }],
-      ['meta', { property: 'og:description', content: DESCRIPTION }],
-      ['meta', { property: 'og:image', content: `${SITE_URL}/screenshots/main-dark.png` }],
+      ['meta', { property: 'og:locale', content: 'zh_CN' }],
+      // 由 scripts/images.mjs 生成
+      ['meta', { property: 'og:image', content: `${SITE_URL}/og.jpg` }],
+      ['meta', { property: 'og:image:width', content: '1200' }],
+      ['meta', { property: 'og:image:height', content: '630' }],
+      ['meta', { property: 'og:image:alt', content: 'Selena 主界面' }],
       ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ],
-    // 首页大标题的字体提前下载,免得先用后备字体显示、再跳一下
+    // 每页自己的标题、描述和正式地址(描述写在各页 frontmatter 的 description)
     transformHead({ assets, pageData }) {
-      if (pageData.frontmatter.layout !== 'home') return
-      const font = assets.find((a) => /playfair-display-latin-500-normal.*\.woff2$/.test(a))
-      if (font) return [['link', { rel: 'preload', href: font, as: 'font', type: 'font/woff2', crossorigin: '' }]]
+      if (pageData.isNotFound || pageData.relativePath === '404.md') return
+      const url = `${SITE_URL}/${pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')}`
+      const head: HeadConfig[] = [
+        ['link', { rel: 'canonical', href: url }],
+        ['meta', { property: 'og:url', content: url }],
+        ['meta', { property: 'og:title', content: pageData.title }],
+        ['meta', { property: 'og:description', content: pageData.description || DESCRIPTION }],
+      ]
+      // 首屏字标的字体提前下载,免得先用后备字体显示、再跳一下
+      if (pageData.frontmatter.layout === 'home') {
+        const font = assets.find((a) => /playfair-display-latin-500-normal.*\.woff2$/.test(a))
+        if (font) head.push(['link', { rel: 'preload', href: font, as: 'font', type: 'font/woff2', crossorigin: '' }])
+      }
+      return head
     },
     // .research/ 是调研用的源码副本,不在 docs/ 下,本来就不会被扫到;这里排除的是 README 之类的站内说明
     srcExclude: ['**/README.md'],

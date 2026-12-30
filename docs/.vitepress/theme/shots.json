@@ -1,0 +1,78 @@
+{
+  "board": {
+    "width": 2400,
+    "height": 1500
+  },
+  "butler": {
+    "width": 2400,
+    "height": 1640
+  },
+  "chat": {
+    "width": 2360,
+    "height": 2084
+  },
+  "editor": {
+    "width": 2880,
+    "height": 1800
+  },
+  "git": {
+    "width": 2400,
+    "height": 1500
+  },
+  "helm": {
+    "width": 2400,
+    "height": 1500
+  },
+  "helm-ag": {
+    "width": 2400,
+    "height": 1500
+  },
+  "main": {
+    "width": 2880,
+    "height": 1800
+  },
+  "permission": {
+    "width": 2880,
+    "height": 1800
+  },
+  "plugins": {
+    "width": 2400,
+    "height": 1500
+  },
+  "rules": {
+    "width": 2400,
+    "height": 1500
+  },
+  "skin-journal": {
+    "width": 2880,
+    "height": 1800
+  },
+  "skin-journal-dark": {
+    "width": 2880,
+    "height": 1800
+  },
+  "skin-mirror": {
+    "width": 2880,
+    "height": 1800
+  },
+  "skin-mirror-dark": {
+    "width": 2880,
+    "height": 1800
+  },
+  "skin-selena": {
+    "width": 2880,
+    "height": 1800
+  },
+  "skin-selena-dark": {
+    "width": 2880,
+    "height": 1800
+  },
+  "tasks": {
+    "width": 2400,
+    "height": 1500
+  },
+  "whichkey": {
+    "width": 2400,
+    "height": 1500
+  }
+}

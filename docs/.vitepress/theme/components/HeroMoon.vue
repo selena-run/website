@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 首页 hero 右侧的主视觉:取应用图标里的月牙和星芒,去掉 app 图标的圆角方底,
+// 首屏右侧的主视觉(窄屏在文字上方):取应用图标里的月牙和星芒,去掉 app 图标的圆角方底,
 // 加上光晕呼吸、两条倾斜的轨道(各有一颗小卫星沿轨道跑)、星芒闪烁、整体缓慢漂浮。
 // 鼠标移上去会跟着指针轻微倾斜。prefers-reduced-motion 时全部静止。
 import { onMounted, ref } from 'vue'
@@ -130,15 +130,15 @@ const orbitB = 'M 62 200 A 138 40 0 1 1 338 200 A 138 40 0 1 1 62 200 Z'
 <style scoped>
 .moon {
   position: relative;
-  width: min(100%, 300px);
+  width: min(100%, 240px);
   aspect-ratio: 1;
   margin: 0 auto;
 }
 @media (min-width: 640px) {
-  .moon { width: min(100%, 380px); }
+  .moon { width: min(100%, 320px); }
 }
 @media (min-width: 960px) {
-  .moon { width: 440px; }
+  .moon { width: min(100%, 440px); }
 }
 
 .moon__svg {

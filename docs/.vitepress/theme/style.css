@@ -9,11 +9,6 @@
 
   --selena-moon: #fbe3a6;
   --selena-night: #1e1b4b;
-
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(120deg, #6d45c9 10%, #4330a6 55%, #c79a3a 100%);
-  --vp-home-hero-image-background-image: radial-gradient(circle at 60% 40%, rgba(139, 109, 235, 0.45), rgba(30, 27, 75, 0) 70%);
-  --vp-home-hero-image-filter: blur(48px);
 }
 
 .dark {
@@ -21,7 +16,6 @@
   --vp-c-brand-2: #8b77e6;
   --vp-c-brand-3: #6d45c9;
   --vp-c-brand-soft: rgba(165, 148, 240, 0.16);
-  --vp-home-hero-name-background: linear-gradient(120deg, #b6a5ff 10%, #8b6deb 50%, #fbe3a6 100%);
 }
 
 /* 中文正文行距稍放宽 */
@@ -110,17 +104,44 @@
 .Layout:has(.VPHome) .VPFooter {
   background: transparent;
 }
+.Layout:has(.VPHome) {
+  --vp-nav-bg-color: rgba(255, 255, 255, 0.72);
+}
 .dark .Layout:has(.VPHome) {
   --vp-nav-bg-color: rgba(13, 11, 36, 0.72);
 }
-.Layout:has(.VPHome) .VPNavBar:not(.top) .content-body,
-.Layout:has(.VPHome) .VPNavBar:not(.top) .title {
+/* 毛玻璃加在整条导航栏上。用伪元素:直接加在 .VPNavBar 上,它会变成里面 fixed 弹层的定位容器 */
+.Layout:has(.VPHome) .VPNavBar:not(.top)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
+/* 在顶部继续下拉时露出来的是 body 的底色:跟星空的顶边同色(HomeSky 的顶边也渐变到它)。
+   滚下去以后换回页面底色,到底再往下拉时跟页尾一致。两个 class 由 HomeSky 挂在 <html> 上。 */
+:root { --sky-edge: #ebe5fb; }
+.dark { --sky-edge: #231a57; }
+body:has(.VPHome) {
+  background-color: var(--sky-edge);
+}
+.sky-below body:has(.VPHome) {
+  background-color: var(--vp-c-bg);
+}
+/* Safari 下拉时 scrollY 是负数,VitePress 会当成「不在顶部」给导航栏铺底、画分隔线 */
+.sky-pulled .VPNavBar,
+.sky-pulled .VPNavBar .divider,
+.sky-pulled .VPNavBar .divider-line {
+  background-color: transparent !important;
+}
+.sky-pulled .VPNavBar.VPNavBar::before {
+  display: none;
+}
+
 /* ---- hero ---- */
-/* 大标题「Selena」和应用里的字标用同一款字体、同一字重。只有拉丁字母,中文会落到后面的衬线字体。
+/* 首屏的「Selena」和应用里的字标用同一款字体、同一字重。只有拉丁字母,中文会落到后面的衬线字体。
    文件是 @fontsource/playfair-display 里的原件,许可见 fonts/playfair-display-LICENSE.txt;
    首页的预加载在 config.mts 的 transformHead。 */
 @font-face {
@@ -130,60 +151,116 @@
   font-display: swap;
   src: url('./fonts/playfair-display-latin-500-normal.woff2') format('woff2');
 }
-.VPHome .VPHero .name {
+/* 首屏:左文右月亮,窄屏叠成一列、居中;下面接主界面大图(插槽在 index.ts) */
+.VPHome .VPHero {
+  padding-bottom: 0;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.hero-name {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
   font-family: 'Playfair Display', Georgia, 'Songti SC', serif;
   font-weight: 500;
-  font-size: 48px;
-  line-height: 58px;
+  font-size: 52px;
+  line-height: 1.2;
   letter-spacing: -0.01em;
-  /* 流动的渐变标题 */
+  /* 流动的渐变字标 */
+  background: linear-gradient(110deg, #6d45c9 0%, #4330a6 25%, #c2418f 60%, #d9822b 100%);
   background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   animation: hero-shimmer 9s ease-in-out infinite alternate;
   filter: drop-shadow(0 6px 28px rgba(139, 109, 235, 0.35));
 }
-@media (min-width: 640px) {
-  .VPHome .VPHero .name {
-    font-size: 68px;
-    line-height: 80px;
-  }
-}
-:root {
-  --vp-home-hero-name-background: linear-gradient(110deg, #6d45c9 0%, #4330a6 25%, #c2418f 50%, #d9822b 75%, #6d45c9 100%);
-}
-.dark {
-  --vp-home-hero-name-background: linear-gradient(110deg, #b6a5ff 0%, #8b6deb 22%, #ff9fd0 48%, #fbe3a6 72%, #b6a5ff 100%);
-}
-@media (min-width: 960px) {
-  .VPHome .VPHero .name,
-  .VPHome .VPHero .text {
-    font-size: 64px;
-    line-height: 72px;
-  }
-  .VPHome .VPHero .name {
-    font-size: 92px;
-    line-height: 104px;
-  }
+.dark .hero-name {
+  background-image: linear-gradient(110deg, #b6a5ff 0%, #8b6deb 22%, #ff9fd0 60%, #fbe3a6 100%);
 }
 .VPHome .VPHero .text {
+  max-width: none;
+  margin-top: 8px;
+  font-size: 34px;
+  line-height: 1.25;
   letter-spacing: -0.02em;
+  text-wrap: balance;
+  /* 默认是 pre-wrap,行尾的空格会占宽度,居中就偏了 */
+  white-space: normal;
 }
 .VPHome .VPHero .tagline {
-  font-size: 17px;
+  max-width: 600px;
+  padding-top: 16px;
+  font-size: 16px;
   line-height: 1.85;
-  max-width: 560px;
+  text-wrap: balance;
+  white-space: normal;
 }
-@media (min-width: 960px) {
-  .VPHome .VPHero .tagline {
-    font-size: 19px;
-  }
+.VPHome .VPHero .actions {
+  padding-top: 26px;
 }
-/* hero 自带的那团模糊背景我们不用了,HeroMoon 自己有光晕 */
+/* 默认主题在图后面垫的那团模糊不要,HeroMoon 自己有光晕 */
 .VPHome .VPHero .image-bg {
   display: none;
 }
+.VPHome .VPHero .image {
+  margin: -36px 0 -8px;
+}
+.VPHome .VPHero .image-container {
+  width: 100%;
+  height: auto;
+  transform: none;
+}
+.VPHome .shot.hero-shot {
+  position: relative;
+  max-width: 1200px;
+  margin: 40px auto 44px;
+  padding: 0 24px;
+}
+/* 手机上整窗缩到屏宽就什么都看不清了:图放大,左边的对话露全,右边伸出屏幕 */
+@media (max-width: 639px) {
+  .VPHome .shot.hero-shot {
+    padding-right: 0;
+    padding-bottom: 60px;
+    margin-bottom: 0;
+    overflow: hidden;
+  }
+  .VPHome .hero-shot .shot__open {
+    width: 640px;
+  }
+}
+@media (min-width: 640px) {
+  .hero-name {
+    font-size: 68px;
+  }
+  .VPHome .VPHero .text {
+    font-size: 46px;
+  }
+}
 @media (min-width: 960px) {
-  .VPHome .VPHero .image-container {
-    transform: none;
+  .VPHome .VPHero {
+    padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 32px);
+  }
+  .VPHome .VPHero .container {
+    align-items: center;
+  }
+  .hero-name {
+    margin: 0;
+    font-size: 84px;
+  }
+  .VPHome .VPHero .text {
+    font-size: 58px;
+    line-height: 1.2;
+  }
+  .VPHome .VPHero .tagline {
+    font-size: 18px;
+  }
+  .VPHome .VPHero .image {
+    margin: 0;
+  }
+  .VPHome .shot.hero-shot {
+    margin: 36px auto 56px;
   }
 }
 
@@ -253,6 +330,7 @@
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 @media (min-width: 960px) {
   .home-section h2.section-title {
@@ -337,6 +415,14 @@
 }
 .home-terminal div[class*='language-'] pre {
   padding: 20px 24px !important;
+}
+.home-terminal__or {
+  margin: 0;
+  padding: 14px 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  line-height: 1.6;
 }
 .home-terminal .lang {
   display: none;
@@ -438,7 +524,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .VPHome .VPHero .name,
+  .hero-name,
   .home-terminal,
   .VPHome .VPButton.brand::after {
     animation: none;

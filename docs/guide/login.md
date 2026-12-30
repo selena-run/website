@@ -1,33 +1,37 @@
+---
+description: 给 Selena 接上 API key、兼容网关或 Claude 订阅,管理多个账号,选模型和用心程度,看用量。
+---
+
 # 登录与账号
 
-Selena **不经手你的 Claude 账号密码**,也不设置 `ANTHROPIC_API_KEY` 环境变量。第一次启动时弹出「连接你的 Claude 账号」,两种接法任选。
+Selena **不经手你的 Claude 账号密码**,也不设置 `ANTHROPIC_API_KEY` 环境变量。有两种接法。
 
-## 方式一:Claude 订阅
+## 方式一:API key 或网关
 
-1. 登录框给你一条**带好路径的** `claude auth login` 命令 —— 它指向 Selena 自带的 `claude` 二进制,并把凭据目录设到 Selena 自己的数据目录里。
+在 <span class="ui-path">设置 → 模型 → 引擎和账号</span> 点「＋ 添加账号」,填服务地址和密钥。Anthropic 官方 API key 的服务地址填 `https://api.anthropic.com`;用网关就填网关给的地址(要兼容 Anthropic 接口)。密钥加密保存在本机。
+
+## 方式二:Claude 订阅
+
+1. 第一次启动时弹出的登录框给你一条**带好路径的** `claude auth login` 命令 —— 它指向 Selena 自带的 `claude` 二进制,并把凭据目录设到 Selena 自己的数据目录里。
 2. 复制到**你自己的终端**里跑,按提示在浏览器里完成登录。
 3. 回到 Selena,点「我已登录,继续」。
 
 凭据和对话记录都放在 `<userData>/claude-home`,**不读、不写**你系统里的 `~/.claude`。之前用 Claude Code 攒下的记录可以迁过来。
 
 ::: warning 条款
-用 Claude 订阅驱动第三方应用是否合规,以 Anthropic 当前的条款为准,请自行确认。
+Anthropic 要求第三方应用使用 API key。用订阅登录可能不被允许,账号可能因此受限,请先阅读[当前条款](https://code.claude.com/docs/en/legal-and-compliance)。
 :::
-
-## 方式二:网关账号
-
-填一个 **Anthropic 兼容**的接入地址和密钥(公司的 API 网关、或者你自己的代理)。密钥加密保存在本机。
 
 ## 管理多个账号
 
-<span class="ui-path">设置 → 模型</span> 里点「+ 新建账号」:
+<span class="ui-path">设置 → 模型 → 引擎和账号</span> 按引擎列出账号。在某个引擎下面点「＋ 添加账号」,加的就是给这个引擎用的:
 
 | 类型 | 说明 |
 |---|---|
-| 自建网关 | 一个密钥,多台节点可以共用 |
-| 订阅席位 | 每台设备 / 节点各自登录 |
+| 官方登录 | Claude 或 ChatGPT 账号。一台电脑上每个引擎只有一份;虚拟机里的节点要在那台机器里自己登录一次 |
+| API key / 网关 | 填服务地址和密钥。加一次,本机和虚拟机里的节点都能选它 |
 
-新建账号时还有一项「给谁用」:**Claude** 或 **Codex(OpenAI)**。Codex 账号只给 Codex 引擎用,类型是 API key / 网关,或者 Codex 自己的登录(`codex login`),见 [Codex 的账号](./nodes#codex-的账号)。
+选中的那个是这个引擎的默认账号,没单独选过账号的项目用它。「设为默认引擎」决定新项目用哪个引擎。Codex 的账号见 [Codex 的账号](./nodes#codex-的账号)。
 
 「账号」决定烧谁的额度,和「在哪台机器上跑」「用什么跑」是三件独立的事,见 [节点 · 引擎 · 账号](./nodes)。
 

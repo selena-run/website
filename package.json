@@ -6,12 +6,14 @@
     "dev": "vitepress dev docs --host 127.0.0.1",
     "build": "vitepress build docs",
     "preview": "vitepress preview docs --host 127.0.0.1",
+    "images": "node scripts/images.mjs",
     "sync": "node scripts/sync-from-selena.mjs",
     "scan": "node scripts/scan-sensitive.mjs",
     "registry": "node scripts/registry.mjs check"
   },
   "devDependencies": {
     "mermaid": "^11.4.0",
+    "sharp": "^0.35.6",
     "vitepress": "^1.6.4",
     "vitepress-plugin-mermaid": "^2.0.17"
   }

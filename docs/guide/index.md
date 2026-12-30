@@ -1,3 +1,7 @@
+---
+description: Selena 是什么、界面分哪几块、文档里几个词的含义,以及从哪一页开始读。
+---
+
 # Selena 是什么
 
 Selena 是一个 AI 桌面工作台,做两件事:
@@ -7,7 +11,7 @@ Selena 是一个 AI 桌面工作台,做两件事:
 
 底层是 Anthropic 官方的 **Claude Agent SDK**。Selena 是一个独立的开源项目,不是 Anthropic 的产品。
 
-<Shot src="/screenshots/main.png" alt="Selena 主界面" caption="主界面:左边对话,右边工作面" />
+<Shot eager name="main" alt="Selena 主界面" caption="主界面:左边对话,右边工作面。截图用的是「倒影」外观的深色,装好后默认是 Selena 自己的皮肤" />
 
 ## 界面地图
 
@@ -42,9 +46,9 @@ flowchart LR
 ## 从哪开始读
 
 1. [安装与运行](./install) —— 从源码跑起来
-2. [登录与账号](./login) —— 接上 Claude 订阅或网关
+2. [登录与账号](./login) —— 接上 API key、网关或 Claude 订阅
 3. [对话](./chat) 和 [权限与安全](./permissions) —— 主线功能
-4. [快捷键](./keys) —— Selena 大量依赖键盘,前缀键 <kbd>⌥M</kbd> 后停一下会弹出提示面板
+4. [快捷键](./keys) —— 系统键位和 Emacs 键位两套都有;前缀键 <kbd>⌥M</kbd> 后停一下会弹出提示面板
 
 ## 几个词
 
@@ -56,7 +60,7 @@ flowchart LR
 | **助理** | 管待办和提醒的那个常驻 AI |
 | **待办** | 助理管着的事项 |
 | **节点** | 跑 AI 的那台机器(本机,或一台虚拟机) |
-| **引擎** | 用什么跑 AI:Claude Code,或者(只在本机)Codex |
-| **账号** | 烧谁的额度(订阅、网关或 API key) |
+| **引擎** | 用什么跑 AI:Claude Code 或 Codex |
+| **账号** | 烧谁的额度(API key、网关或订阅) |
 | **需要你关注** | 到点了、助理主动推到你面前的事 |
 | **待裁决** | 助理挑出来、等你收下或否掉的候选 |

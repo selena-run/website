@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// 首页特性卡片。替代 VitePress 自带的 features(那个只能放 emoji / 图片)。
+// 首页特性卡片,放在 <FeatureShowcase> 之后,只讲上面没讲到的几件事。
+// 不用 VitePress 自带的 features(那个只能放 emoji / 图片)。
 // 数据写在 index.md 的 frontmatter(highlights:)里;icon 填下面 ICONS 的键名。
 // 图标是手写的 24×24 线条 SVG,stroke 用 currentColor,颜色由卡片的渐变底决定。
 import { useData, withBase } from 'vitepress'
@@ -13,27 +14,10 @@ interface Item {
 }
 
 const ICONS = {
-  // 两个对话气泡:前面那个完整闭合,后面那个的两端接在前一个的边上(被挡住的部分不画)
-  chat: [
-    'M6.5 3h7A2.5 2.5 0 0 1 16 5.5v4a2.5 2.5 0 0 1-2.5 2.5H9l-3 2.7v-2.75A2.5 2.5 0 0 1 4 9.5v-4A2.5 2.5 0 0 1 6.5 3z',
-    'M16 8h1.5A2.5 2.5 0 0 1 20 10.5v5a2.5 2.5 0 0 1-2.5 2.5v3L14 18h-1.5a2.5 2.5 0 0 1-2.5-2.5V12',
-    'M7.5 7.5h5',
-  ],
-  // 窗口 + 代码括号
-  workbench: [
-    'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
-    'M3 8.5h18',
-    'M9.5 12 7 14.5 9.5 17',
-    'M14.5 12 17 14.5 14.5 17',
-  ],
-  // 月牙 + 一颗小星:助理
-  secretary: [
-    'M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5 7 7 0 0 0 20.5 13.5z',
-    'M17.5 3.5v4M15.5 5.5h4',
-  ],
-  // 拼块:插件与皮肤
-  plugin: [
-    'M4 11V7.5A1.5 1.5 0 0 1 5.5 6H9a2 2 0 1 1 4 0h3.5A1.5 1.5 0 0 1 18 7.5V11a2 2 0 1 1 0 4v3.5a1.5 1.5 0 0 1-1.5 1.5H13a2 2 0 1 0-4 0H5.5A1.5 1.5 0 0 1 4 18.5V15a2 2 0 1 0 0-4z',
+  // 硬盘:数据在本机
+  disk: [
+    'M5.5 5h13L21 13v5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18v-5z',
+    'M3 13h18M7 16.3h.01M10.5 16.3h.01',
   ],
   // 盾牌 + 对勾
   shield: [
@@ -49,14 +33,11 @@ const ICONS = {
   ],
 } as const
 
-// 每张卡片图标底的渐变:紫 → 靛蓝 → 月光金 → 玫红 → 青 → 夜蓝,循环使用
+// 每张卡片图标底的渐变:紫 → 月光金 → 青,循环使用
 const PALETTE = [
   ['#9b7bff', '#5a3bc4'],
-  ['#5b8cff', '#3a3fc9'],
   ['#f6c96b', '#d9822b'],
-  ['#ff7eb6', '#b63d8f'],
   ['#4fd1c5', '#2b7fb8'],
-  ['#8b6deb', '#1e1b4b'],
 ]
 
 const { frontmatter } = useData()
@@ -71,32 +52,38 @@ function onMove(e: PointerEvent) {
 </script>
 
 <template>
-  <section class="home-section fgrid">
-    <component
-      :is="it.link ? 'a' : 'div'"
-      v-for="(it, i) in items"
-      :key="it.title"
-      v-reveal
-      class="fcard"
-      :href="it.link ? withBase(it.link) : undefined"
-      :style="{ '--delay': `${i * 70}ms`, '--g1': PALETTE[i % PALETTE.length][0], '--g2': PALETTE[i % PALETTE.length][1] }"
-      @pointermove="onMove"
-    >
-      <span class="fcard__spot" aria-hidden="true" />
-      <span class="fcard__icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path v-for="d in ICONS[it.icon] ?? []" :key="d" :d="d" />
-        </svg>
-      </span>
-      <h3 class="fcard__title">{{ it.title }}</h3>
-      <p class="fcard__details">{{ it.details }}</p>
-      <span v-if="it.link" class="fcard__more">
-        {{ it.linkText ?? '了解更多' }}
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 8h10M9 4l4 4-4 4" />
-        </svg>
-      </span>
-    </component>
+  <section class="home-section">
+    <header v-reveal class="section-head">
+      <p class="section-eyebrow">安全与运行</p>
+      <h2 class="section-title">数据在本机,<span class="grad-text">引擎可以换</span></h2>
+    </header>
+    <div class="fgrid">
+      <component
+        :is="it.link ? 'a' : 'div'"
+        v-for="(it, i) in items"
+        :key="it.title"
+        v-reveal
+        class="fcard"
+        :href="it.link ? withBase(it.link) : undefined"
+        :style="{ '--delay': `${i * 70}ms`, '--g1': PALETTE[i % PALETTE.length][0], '--g2': PALETTE[i % PALETTE.length][1] }"
+        @pointermove="onMove"
+      >
+        <span class="fcard__spot" aria-hidden="true" />
+        <span class="fcard__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path v-for="d in ICONS[it.icon] ?? []" :key="d" :d="d" />
+          </svg>
+        </span>
+        <h3 class="fcard__title">{{ it.title }}</h3>
+        <p class="fcard__details">{{ it.details }}</p>
+        <span v-if="it.link" class="fcard__more">
+          {{ it.linkText ?? '了解更多' }}
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
+        </span>
+      </component>
+    </div>
   </section>
 </template>
 
@@ -105,12 +92,8 @@ function onMove(e: PointerEvent) {
   display: grid;
   grid-template-columns: 1fr;
   gap: 18px;
-  padding-top: 24px !important;
 }
-@media (min-width: 640px) {
-  .fgrid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (min-width: 960px) {
+@media (min-width: 860px) {
   .fgrid { grid-template-columns: repeat(3, 1fr); gap: 22px; }
 }
 

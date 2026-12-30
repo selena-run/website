@@ -1,6 +1,8 @@
 <script setup lang="ts">
 // 首页的「左文右图、交替排列」功能区块。数据写在 index.md 的 frontmatter(showcase:)里,
 // 改文案不用碰这个组件。
+// 一行可以配几张图(shots:),图上方的小标签切换;只有一张时不显示标签。
+import { reactive } from 'vue'
 import { useData, withBase } from 'vitepress'
 import Shot from './Shot.vue'
 
@@ -9,20 +11,20 @@ interface Item {
   title: string
   body: string
   points?: string[]
-  shot: string
-  alt: string
+  shots: { label: string; name: string; alt: string }[]
   link?: string
 }
 
 const { frontmatter } = useData()
 const items = (frontmatter.value.showcase ?? []) as Item[]
+const picked = reactive<Record<number, number>>({})
 </script>
 
 <template>
   <section class="home-section showcase">
     <header v-reveal class="section-head">
-      <p class="section-eyebrow">界面</p>
-      <h2 class="section-title"><span class="grad-text">四个</span>主要面板</h2>
+      <p class="section-eyebrow">亮点</p>
+      <h2 class="section-title">Selena 的<span class="grad-text">四个特点</span></h2>
     </header>
 
     <div
@@ -50,7 +52,23 @@ const items = (frontmatter.value.showcase ?? []) as Item[]
       </div>
       <div v-reveal class="showcase__media" style="--delay: 120ms">
         <div class="showcase__halo" aria-hidden="true" />
-        <Shot :src="it.shot" :alt="it.alt" />
+        <div v-if="it.shots.length > 1" class="showcase__tabs">
+          <button
+            v-for="(s, k) in it.shots"
+            :key="s.name"
+            type="button"
+            :aria-pressed="(picked[i] ?? 0) === k"
+            @click="picked[i] = k"
+          >
+            {{ s.label }}
+          </button>
+        </div>
+        <Shot
+          :key="it.shots[picked[i] ?? 0].name"
+          :name="it.shots[picked[i] ?? 0].name"
+          :alt="it.shots[picked[i] ?? 0].alt"
+          sizes="(min-width: 1152px) 640px, (min-width: 960px) 56vw, calc(100vw - 48px)"
+        />
       </div>
     </div>
   </section>
@@ -68,6 +86,10 @@ const items = (frontmatter.value.showcase ?? []) as Item[]
     grid-template-columns: 5fr 7fr;
     gap: 56px;
     margin-bottom: 112px;
+  }
+  /* 图在左边的行,列宽也要对调,图才始终占宽的那一列 */
+  .showcase__row--flip {
+    grid-template-columns: 7fr 5fr;
   }
   .showcase__row--flip .showcase__text {
     order: 2;
@@ -101,6 +123,7 @@ const items = (frontmatter.value.showcase ?? []) as Item[]
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 .showcase__body {
   margin: 0 0 14px;
@@ -174,6 +197,30 @@ const items = (frontmatter.value.showcase ?? []) as Item[]
 }
 .showcase__media:hover .showcase__halo {
   opacity: 0.55;
+}
+.showcase__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.showcase__tabs button {
+  padding: 6px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.25s, background 0.25s, border-color 0.25s;
+}
+.showcase__tabs button:hover {
+  color: var(--vp-c-text-1);
+  border-color: var(--vp-c-brand-1);
+}
+.showcase__tabs button[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
 }
 .showcase__media :deep(.shot) {
   margin: 0;

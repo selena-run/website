@@ -1,3 +1,7 @@
+---
+description: 给 Selena 的 AI 接 MCP 服务器,加本地技能、子代理、斜杠命令和 hooks,或从 Claude Code 同步过来。
+---
+
 # 扩展:MCP、技能、子代理、命令、hooks
 
 这些都在 <span class="ui-path">设置 → 扩展</span> 一页里,但彼此独立 —— 技能、子代理这些**不是** MCP 的子配置,只是放在同一页。

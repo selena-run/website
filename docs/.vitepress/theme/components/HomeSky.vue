@@ -136,13 +136,22 @@ function onVisibility() {
   if (!document.hidden) raf = requestAnimationFrame(loop)
 }
 
+// 给 style.css 用:sky-pulled = 正在顶部往下拉(只有 Safari 会给出负的 scrollY),sky-below = 已经滚过第一屏
+function markScroll() {
+  const root = document.documentElement.classList
+  root.toggle('sky-pulled', window.scrollY < 0)
+  root.toggle('sky-below', window.scrollY > window.innerHeight)
+}
+
 function onScroll() {
+  markScroll()
   if (reduced) draw(0)
 }
 
 onMounted(() => {
   reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   resize()
+  markScroll()
   nextMeteorAt = performance.now() + 1500
   window.addEventListener('resize', resize)
   window.addEventListener('scroll', onScroll, { passive: true })
@@ -155,6 +164,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', resize)
   window.removeEventListener('scroll', onScroll)
   document.removeEventListener('visibilitychange', onVisibility)
+  document.documentElement.classList.remove('sky-pulled', 'sky-below')
 })
 
 watch(isDark, () => {
@@ -168,6 +178,7 @@ watch(isDark, () => {
     <div class="sky__aurora sky__aurora--b" />
     <div class="sky__aurora sky__aurora--c" />
     <canvas ref="canvas" class="sky__stars" />
+    <div class="sky__edge" />
     <div class="sky__fade" />
   </div>
 </template>
@@ -240,6 +251,14 @@ watch(isDark, () => {
 .dark .sky__aurora--c {
   background: radial-gradient(circle, #c2418f 0%, transparent 65%);
   opacity: 0.22;
+}
+
+/* 顶边渐变到 --sky-edge(也是 body 的底色),下拉露出底色时接得上 */
+.sky__edge {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 120px;
+  background: linear-gradient(180deg, var(--sky-edge), transparent);
 }
 
 /* 底部渐隐到页面底色,让长页面下半段回到干净的阅读背景 */
