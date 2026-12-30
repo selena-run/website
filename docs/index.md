@@ -4,8 +4,8 @@ title: Selena — AI 桌面工作台
 titleTemplate: false
 
 hero:
-  text: <span class="nowrap">给 Emacs 用户的</span> <span class="nowrap">AI 编程工作台</span>
-  tagline: 前缀键、which-key、magit、<span class="nowrap">helm 都有,</span><span class="nowrap">⌘ 那套系统快捷键也照常用。</span><span class="nowrap">对话、</span><span class="nowrap">编辑器、</span><span class="nowrap">Git 和终端</span><span class="nowrap">在一个窗口里,</span><span class="nowrap">另有助理管</span><span class="nowrap">待办、排期和提醒</span>。
+  text: AI 桌面工作台
+  tagline: <span class="nowrap">支持 AI 编程、</span><span class="nowrap">日程管理</span><span class="nowrap">和 AI 助理</span><span class="hero-note"><span class="nowrap">快捷键兼顾现代编辑器</span><span class="nowrap">和 Emacs 用户的习惯</span></span>
   actions:
     - theme: brand
       text: 快速开始

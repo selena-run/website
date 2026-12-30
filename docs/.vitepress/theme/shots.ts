@@ -21,3 +21,21 @@ export function shotAttrs(name: string): ShotAttrs | null {
   const small = withBase(`/screenshots/${name}-${SMALL}.webp`)
   return { src: small, full, srcset: `${small} ${SMALL}w, ${full} ${m.width}w`, width: m.width, height: m.height }
 }
+
+/** 下好并解码一张图。鼠标移到按钮上就先叫一次,点的时候多半已经好了。 */
+const loads = new Map<string, Promise<void>>()
+export function loadShot(name: string, sizes: string): Promise<void> {
+  const a = shotAttrs(name)
+  if (!a) return Promise.resolve()
+  let p = loads.get(name)
+  if (!p) {
+    const img = new Image()
+    img.sizes = sizes
+    img.srcset = a.srcset
+    p = img.decode().catch(() => {
+      loads.delete(name) // 没下成的下次再试
+    })
+    loads.set(name, p)
+  }
+  return p
+}

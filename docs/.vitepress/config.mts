@@ -8,6 +8,15 @@ export const REPO_URL = 'https://github.com/selena-run/selena'
 const SITE_URL = 'https://selena.run'
 const DESCRIPTION = '默认用 Claude Code,也可换成 Codex。对话、编辑器、Git、终端和预览在一个窗口里,另有助理管待办和提醒。'
 
+// 代码高亮用默认的 github-light / github-dark,只把对比度不到 4.5 的几种颜色调深(深色主题是调亮)
+const CODE_COLORS: Record<string, string> = {
+  '--SHIKI-LIGHT:#6A737D': '--shiki-light:#5C646D',
+  '--SHIKI-LIGHT:#D73A49': '--shiki-light:#C62B3B',
+  '--SHIKI-LIGHT:#22863A': '--shiki-light:#1C7230',
+  '--SHIKI-LIGHT:#E36209': '--shiki-light:#AD4900',
+  '--SHIKI-DARK:#6A737D': '--shiki-dark:#8B949E',
+}
+
 export default withMermaid(
   defineConfig({
     lang: 'zh-CN',
@@ -20,7 +29,6 @@ export default withMermaid(
     appearance: 'dark',
     head: [
       ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
-      ['meta', { name: 'theme-color', content: '#6247c9' }],
       ['meta', { property: 'og:type', content: 'website' }],
       ['meta', { property: 'og:site_name', content: 'Selena' }],
       ['meta', { property: 'og:locale', content: 'zh_CN' }],
@@ -52,8 +60,17 @@ export default withMermaid(
     srcExclude: ['**/README.md'],
 
     markdown: {
+      codeTransformers: [{ postprocess: (html) => html.replace(/--shiki-(?:light|dark):#[0-9A-F]{6}/gi, (c) => CODE_COLORS[c.toUpperCase()] ?? c) }],
       lineNumbers: false,
       math: false,
+      // 连按的键(⌃X k)不拆到两行,拆开了像两个独立的键。超过四个的是并列罗列,照常折行
+      config(md) {
+        const render = md.renderer.render.bind(md.renderer)
+        md.renderer.render = (...args) =>
+          render(...args).replace(/<kbd>[^<]*<\/kbd>(?: <kbd>[^<]*<\/kbd>)+/g, (run) =>
+            run.split('<kbd>').length - 1 > 4 ? run : `<span class="keys">${run}</span>`,
+          )
+      },
     },
 
     themeConfig: {

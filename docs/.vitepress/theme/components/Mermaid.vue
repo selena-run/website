@@ -10,6 +10,30 @@ import { useData } from 'vitepress'
 const props = defineProps<{ graph: string; id: string }>()
 
 const { isDark } = useData()
+
+// 配色跟站点走:紫色线条,节点底色比页面稍深(浅色)或稍亮(深色)
+const COLORS = {
+  light: { node: '#efeafc', border: '#8b6deb', text: '#2a2350', line: '#6d5bb0', group: '#f8f6fe', groupBorder: '#d3c8f3', label: '#ffffff' },
+  dark: { node: '#2d2750', border: '#8b77e6', text: '#e9e5fb', line: '#a594f0', group: '#201d31', groupBorder: '#4b4280', label: '#161327' },
+}
+function themeVariables(dark: boolean) {
+  const c = dark ? COLORS.dark : COLORS.light
+  return {
+    darkMode: dark,
+    background: 'transparent',
+    primaryColor: c.node,
+    primaryBorderColor: c.border,
+    primaryTextColor: c.text,
+    secondaryColor: c.group,
+    tertiaryColor: c.group,
+    lineColor: c.line,
+    textColor: c.text,
+    clusterBkg: c.group,
+    clusterBorder: c.groupBorder,
+    titleColor: c.text,
+    edgeLabelBackground: c.label,
+  }
+}
 const source = computed(() => decodeURIComponent(props.graph))
 const svg = ref('')
 const failed = ref(false)
@@ -23,12 +47,14 @@ async function draw() {
       startOnLoad: false,
       securityLevel: 'loose',
       suppressErrorRendering: true,
-      theme: isDark.value ? 'dark' : 'default',
+      theme: 'base',
+      themeVariables: themeVariables(isDark.value),
     })
     // 每次换一个 id:mermaid 渲染前会删掉页面上同 id 的元素,沿用旧 id 会把正显示的图删掉
     const result = await mermaid.render(`${props.id}-${turn}`, source.value)
     // 代码块加载失败过一次之后,再渲染可能不抛错,而是正常返回一张报错图
-    if (result.diagramType !== 'error') next = result.svg
+    // 把图的原始宽度记成变量,窄屏时按它决定最少画多宽
+    if (result.diagramType !== 'error') next = result.svg.replace(/max-width: ([\d.]+px)/, '$&; --w: $1')
   } catch (e) {
     console.error(e)
   }
@@ -54,6 +80,19 @@ onUnmounted(() => latest++)
 </template>
 
 <style scoped>
+.mermaid :deep(p) {
+  /* mermaid 按自己的行高量标签大小,正文的 1.8 倍行高会让末行被裁掉 */
+  line-height: inherit;
+}
+/* 手机上缩到屏宽字就看不清了:最多缩到八成,横着滑 */
+@media (max-width: 767px) {
+  .mermaid {
+    overflow-x: auto;
+  }
+  .mermaid :deep(svg) {
+    min-width: calc(var(--w) * 0.8);
+  }
+}
 .mermaid-failed {
   margin: 16px 0;
   padding: 12px 16px;

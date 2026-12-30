@@ -6,6 +6,8 @@
   --vp-c-brand-2: #533aad;
   --vp-c-brand-3: #6d45c9;
   --vp-c-brand-soft: rgba(98, 71, 201, 0.12);
+  /* 落在 brand-soft 底上的小字:浅色下 brand-1 只有 4.45:1,用深一档 */
+  --on-brand-soft: var(--vp-c-brand-2);
 
   --selena-moon: #fbe3a6;
   --selena-night: #1e1b4b;
@@ -16,6 +18,61 @@
   --vp-c-brand-2: #8b77e6;
   --vp-c-brand-3: #6d45c9;
   --vp-c-brand-soft: rgba(165, 148, 240, 0.16);
+  --on-brand-soft: var(--vp-c-brand-1);
+
+  /* 底色:默认主题是中性灰,换成跟首页星空同一色相的夜色,明度差不多 */
+  --vp-c-bg: #161327;
+  --vp-c-bg-alt: #110f1f;
+  --vp-c-bg-elv: #1e1a33;
+  --vp-c-bg-soft: #1e1a33;
+  --vp-c-gutter: #0a0813;
+  --vp-c-divider: #2d2845;
+  --vp-c-border: #403a5e;
+  --vp-c-gray-1: #5a5478;
+  --vp-c-gray-2: #474163;
+  --vp-c-gray-3: #38334f;
+  --vp-c-gray-soft: rgba(139, 128, 190, 0.16);
+  --vp-c-text-1: #e2e0ea;
+  --vp-c-text-2: #a09cb3;
+  --vp-c-text-3: #6f6b84;
+}
+
+/* 代码块右上角的语言名,默认的 text-3 太淡 */
+:root {
+  --vp-code-lang-color: var(--vp-c-text-2);
+}
+/* 深色的提示框底色偏亮,里面的行内代码和界面路径再提亮一档 */
+.dark .vp-doc .custom-block :is(code, .ui-path) {
+  color: #c6bbf8;
+}
+
+/* 键盘焦点:统一用品牌色,各浏览器自带的蓝框跟页面不搭 */
+:is(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--vp-c-brand-1) !important;
+  outline-offset: 2px;
+}
+/* 导航链接跟导航栏一样高,框往里收才不会被窗口顶边切掉 */
+.VPNavBarMenuLink:focus-visible {
+  outline-offset: -8px;
+  border-radius: 14px;
+}
+
+/* 触屏没有悬停,复制按钮一直显示;缩小一点,少挡代码 */
+@media (hover: none) {
+  .vp-doc [class*='language-'] > button.copy {
+    top: 8px;
+    right: 8px;
+    width: 34px;
+    height: 34px;
+    background-size: 17px;
+    opacity: 1;
+  }
+  .vp-doc [class*='language-'] > button.copy.copied::before {
+    height: 34px;
+  }
+  .vp-doc [class*='language-'] > button.copy + span.lang {
+    display: none;
+  }
 }
 
 /* 中文正文行距稍放宽 */
@@ -25,6 +82,9 @@
 }
 
 /* 键帽 */
+.vp-doc .keys {
+  white-space: nowrap;
+}
 .vp-doc kbd {
   display: inline-block;
   min-width: 1.6em;
@@ -45,7 +105,7 @@
   padding: 0.1em 0.45em;
   border-radius: 4px;
   background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+  color: var(--on-brand-soft);
   font-size: 0.92em;
   white-space: nowrap;
 }
@@ -90,6 +150,7 @@
   --glass-edge-1: rgba(139, 109, 235, 0.55);
   --glass-edge-2: rgba(139, 109, 235, 0.16);
   --glass-edge-3: rgba(233, 183, 100, 0.5);
+  --glass-line: rgba(98, 71, 201, 0.22);
   --spot: rgba(139, 109, 235, 0.16);
 }
 .dark {
@@ -97,27 +158,53 @@
   --glass-edge-1: rgba(182, 165, 255, 0.55);
   --glass-edge-2: rgba(182, 165, 255, 0.12);
   --glass-edge-3: rgba(251, 227, 166, 0.45);
+  --glass-line: rgba(182, 165, 255, 0.24);
   --spot: rgba(182, 165, 255, 0.14);
 }
 
 /* 首页底色交给 HomeSky,页脚也透出星空 */
 .Layout:has(.VPHome) .VPFooter {
   background: transparent;
+  border-top-color: var(--glass-line);
+}
+/* 默认主题的中性灰黑压在紫色星空上像一块补丁,首页的搜索框也用玻璃底 */
+@media (min-width: 768px) {
+  .Layout:has(.VPHome) .VPNavBar .DocSearch-Button,
+  .Layout:has(.VPHome) .VPNavBar .DocSearch-Button:hover {
+    background: var(--glass-bg);
+  }
+  .Layout:has(.VPHome) .VPNavBar .DocSearch-Button:not(:hover) {
+    border-color: var(--glass-line);
+  }
 }
 .Layout:has(.VPHome) {
   --vp-nav-bg-color: rgba(255, 255, 255, 0.72);
+  /* 导航栏下沿的分隔线,默认深色是纯黑 */
+  --vp-c-gutter: var(--glass-line);
 }
 .dark .Layout:has(.VPHome) {
   --vp-nav-bg-color: rgba(13, 11, 36, 0.72);
 }
-/* 毛玻璃加在整条导航栏上。用伪元素:直接加在 .VPNavBar 上,它会变成里面 fixed 弹层的定位容器 */
-.Layout:has(.VPHome) .VPNavBar:not(.top)::before {
+/* 手机上打开的整屏菜单,默认是文档页的中性灰,和首页的夜紫顶栏接不上 */
+.Layout:has(.VPHome) .VPNavScreen {
+  --vp-nav-screen-bg-color: #f7f5fe;
+  --vp-c-bg-soft: var(--glass-bg);
+  --vp-c-divider: var(--glass-line);
+}
+.dark .Layout:has(.VPHome) .VPNavScreen {
+  --vp-nav-screen-bg-color: #120e2e;
+}
+
+/* 毛玻璃加在整条导航栏上。用伪元素:直接加在 .VPNavBar 上,它会变成里面 fixed 弹层的定位容器。
+   - 在顶部和下拉时(.sky-pulled)不能挂着,透明度设 0 也不行:Safari 会改拿导航栏的颜色去填顶栏和下拉露出来的那块
+   - 不加 saturate():导航栏底色要 0.25s 才淡入,刚往下滚时会先闪一下亮紫色 */
+html:not(.sky-pulled) .Layout:has(.VPHome) .VPNavBar:not(.top)::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 /* 在顶部继续下拉时露出来的是 body 的底色:跟星空的顶边同色(HomeSky 的顶边也渐变到它)。
@@ -135,9 +222,6 @@ body:has(.VPHome) {
 .sky-pulled .VPNavBar .divider,
 .sky-pulled .VPNavBar .divider-line {
   background-color: transparent !important;
-}
-.sky-pulled .VPNavBar.VPNavBar::before {
-  display: none;
 }
 
 /* ---- hero ---- */
@@ -196,6 +280,14 @@ body:has(.VPHome) {
   line-height: 1.85;
   text-wrap: balance;
   white-space: normal;
+}
+/* 标语下面的小字:快捷键这件事放这儿说,不占大字 */
+.hero-note {
+  display: block;
+  margin-top: 10px;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+  line-height: 1.8;
 }
 .VPHome .VPHero .actions {
   padding-top: 26px;
@@ -296,6 +388,7 @@ body:has(.VPHome) {
 .VPHome .VPButton.alt:hover {
   transform: translateY(-2px);
   border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
 }
 
 @keyframes hero-shimmer {
@@ -331,6 +424,7 @@ body:has(.VPHome) {
   line-height: 1.3;
   letter-spacing: -0.02em;
   text-wrap: balance;
+  word-break: keep-all;
 }
 @media (min-width: 960px) {
   .home-section h2.section-title {
@@ -414,9 +508,17 @@ body:has(.VPHome) {
   background: transparent !important;
 }
 .home-terminal div[class*='language-'] pre {
-  padding: 20px 24px !important;
+  padding: 20px 0 !important;
 }
-.home-terminal__or {
+/* 手机上一行放不下:折行显示全,右边给复制按钮留位置 */
+@media (max-width: 639px) {
+  .home-terminal div[class*='language-'] code {
+    padding-right: 60px !important;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+}
+.home-terminal p.home-terminal__or {
   margin: 0;
   padding: 14px 24px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -431,8 +533,16 @@ body:has(.VPHome) {
 .home-terminal .shiki span {
   color: var(--shiki-dark) !important;
 }
+.home-terminal {
+  --vp-code-copy-code-bg: #25223c;
+  --vp-code-copy-code-border-color: rgba(255, 255, 255, 0.16);
+  --vp-code-copy-code-hover-bg: #322e50;
+  --vp-code-copy-code-hover-border-color: rgba(255, 255, 255, 0.3);
+  --vp-code-copy-code-active-text: #fff;
+}
+/* 这两条命令就是给人复制的,按钮不等悬停才出现 */
 .home-terminal div[class*='language-'] > button.copy {
-  filter: invert(1) brightness(1.4);
+  opacity: 1;
 }
 .home-section .home-terminal + .lead {
   margin-top: 24px;
@@ -529,4 +639,10 @@ body:has(.VPHome) {
   .VPHome .VPButton.brand::after {
     animation: none;
   }
+}
+
+/* 放大看图时背后的页面不跟着滚。预留滚动条的位置,有常驻滚动条的系统上页面不会横跳 */
+html:has(.shot-zoom[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }

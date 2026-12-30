@@ -14,6 +14,7 @@ import TechMarquee from './components/TechMarquee.vue'
 import Mermaid from './components/Mermaid.vue'
 import { reveal } from './reveal'
 import { reloadOnDeploy } from './reload-on-deploy'
+import { syncSafariToolbar } from './safari-toolbar'
 
 export default {
   extends: DefaultTheme,
@@ -45,6 +46,12 @@ export default {
     app.component('SkinStrip', SkinStrip)
     app.component('Shot', Shot)
     app.component('Mermaid', Mermaid)
-    if (!import.meta.env.SSR) reloadOnDeploy(router)
+    if (import.meta.env.SSR) return
+    reloadOnDeploy(router)
+    syncSafariToolbar()
+    // 窄屏的整屏菜单,默认主题没接 Esc
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.querySelector('.VPNavScreen')) document.querySelector<HTMLElement>('.VPNavBarHamburger')?.click()
+    })
   },
 } satisfies Theme

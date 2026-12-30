@@ -5,7 +5,7 @@
 // id 是公开文件名(skin-<id> 和 skin-<id>-dark),对应 take-shots.mjs 的 SKIN_SHOTS,不是插件里真正的皮 id。
 import { computed, ref, watch } from 'vue'
 import { useData } from 'vitepress'
-import { shotAttrs } from '../shots'
+import { loadShot } from '../shots'
 import Shot from './Shot.vue'
 
 type Mode = 'light' | 'dark'
@@ -36,23 +36,7 @@ const sizes = computed(() =>
     : '(min-width: 768px) 688px, calc(100vw - 48px)',
 )
 
-/** 下好并解码一张图。鼠标移上去就先叫一次,点的时候多半已经好了。 */
-const loads = new Map<string, Promise<void>>()
-function load(name: string): Promise<void> {
-  const a = shotAttrs(name)
-  if (!a) return Promise.resolve()
-  let p = loads.get(name)
-  if (!p) {
-    const img = new Image()
-    img.sizes = sizes.value
-    img.srcset = a.srcset
-    p = img.decode().catch(() => {
-      loads.delete(name) // 没下成的下次再试
-    })
-    loads.set(name, p)
-  }
-  return p
-}
+const load = (name: string) => loadShot(name, sizes.value)
 
 // 按钮立刻响应;截图等新图下好了再换,中间留着旧的,不闪空白
 const shown = ref({ name: shot.value, alt: altText() })
@@ -138,9 +122,9 @@ watch(shot, async (name) => {
 .skins__modes {
   display: inline-flex;
   padding: 3px;
-  border: 1px solid var(--vp-c-divider);
+  border: 1px solid var(--glass-line);
   border-radius: 999px;
-  background: var(--vp-c-bg);
+  background: var(--glass-bg);
 }
 .skins__mode {
   display: inline-flex;
@@ -158,7 +142,7 @@ watch(shot, async (name) => {
 }
 .skins__mode.is-active {
   background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+  color: var(--on-brand-soft);
 }
 .skins__mode svg {
   width: 16px;
@@ -179,9 +163,9 @@ watch(shot, async (name) => {
   align-items: center;
   gap: 8px;
   padding: 6px 14px 6px 8px;
-  border: 1px solid var(--vp-c-divider);
+  border: 1px solid var(--glass-line);
   border-radius: 999px;
-  background: var(--vp-c-bg);
+  background: var(--glass-bg);
   color: var(--vp-c-text-1);
   font-size: 14px;
   cursor: pointer;

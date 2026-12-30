@@ -4,6 +4,7 @@
 // 一行可以配几张图(shots:),图上方的小标签切换;只有一张时不显示标签。
 import { reactive } from 'vue'
 import { useData, withBase } from 'vitepress'
+import { loadShot } from '../shots'
 import Shot from './Shot.vue'
 
 interface Item {
@@ -17,7 +18,15 @@ interface Item {
 
 const { frontmatter } = useData()
 const items = (frontmatter.value.showcase ?? []) as Item[]
+const sizes = '(min-width: 1152px) 640px, (min-width: 960px) 56vw, calc(100vw - 48px)'
+// picked:按钮选中的;shown:正显示的图。新图下好了才换,中间留着旧的,不闪空白
 const picked = reactive<Record<number, number>>({})
+const shown = reactive<Record<number, number>>({})
+async function pick(i: number, k: number) {
+  picked[i] = k
+  await loadShot(items[i].shots[k].name, sizes)
+  if (picked[i] === k) shown[i] = k
+}
 </script>
 
 <template>
@@ -58,17 +67,13 @@ const picked = reactive<Record<number, number>>({})
             :key="s.name"
             type="button"
             :aria-pressed="(picked[i] ?? 0) === k"
-            @click="picked[i] = k"
+            @pointerenter="loadShot(s.name, sizes)"
+            @click="pick(i, k)"
           >
             {{ s.label }}
           </button>
         </div>
-        <Shot
-          :key="it.shots[picked[i] ?? 0].name"
-          :name="it.shots[picked[i] ?? 0].name"
-          :alt="it.shots[picked[i] ?? 0].alt"
-          sizes="(min-width: 1152px) 640px, (min-width: 960px) 56vw, calc(100vw - 48px)"
-        />
+        <Shot :name="it.shots[shown[i] ?? 0].name" :alt="it.shots[shown[i] ?? 0].alt" :sizes="sizes" />
       </div>
     </div>
   </section>
@@ -124,6 +129,8 @@ const picked = reactive<Record<number, number>>({})
   line-height: 1.3;
   letter-spacing: -0.01em;
   text-wrap: balance;
+  /* 中文只在标点处断行,不把「系统」拆成两行 */
+  word-break: keep-all;
 }
 .showcase__body {
   margin: 0 0 14px;
@@ -160,7 +167,7 @@ const picked = reactive<Record<number, number>>({})
   border: 1px solid var(--vp-c-brand-soft);
   border-radius: 999px;
   background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+  color: var(--on-brand-soft);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -206,7 +213,7 @@ const picked = reactive<Record<number, number>>({})
 }
 .showcase__tabs button {
   padding: 6px 16px;
-  border: 1px solid var(--vp-c-divider);
+  border: 1px solid var(--glass-line);
   border-radius: 999px;
   color: var(--vp-c-text-2);
   font-size: 14px;
@@ -220,7 +227,7 @@ const picked = reactive<Record<number, number>>({})
 .showcase__tabs button[aria-pressed='true'] {
   border-color: transparent;
   background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+  color: var(--on-brand-soft);
 }
 .showcase__media :deep(.shot) {
   margin: 0;

@@ -73,7 +73,8 @@ function draw(t: number) {
   ctx.clearRect(0, 0, w, h)
 
   const dark = isDark.value
-  const scroll = window.scrollY
+  // 下拉时 scrollY 是负的,当 0 用:星星跟着页面一起走,不做视差
+  const scroll = Math.max(0, window.scrollY)
   const base = dark ? '255,255,255' : '98,71,201'
   const gold = dark ? '251,227,166' : '199,154,58'
   const alphaScale = dark ? 1 : 0.55
@@ -83,7 +84,9 @@ function draw(t: number) {
     let y = (s.y - scroll * s.depth * 0.25) % h
     if (y < 0) y += h
     const tw = reduced ? 0.75 : 0.5 + 0.5 * Math.sin(s.phase + (t / 1000) * s.speed)
-    const a = (0.25 + tw * 0.75) * alphaScale * (0.5 + s.depth * 0.5)
+    // 靠近顶边逐渐变淡:下拉露出来的那块浏览器只填纯色,星星要是在顶边齐刷刷断掉就是一条线
+    const rise = Math.min(1, 0.1 + y / 150)
+    const a = (0.25 + tw * 0.75) * alphaScale * (0.5 + s.depth * 0.5) * rise
     ctx.beginPath()
     ctx.fillStyle = `rgba(${s.gold ? gold : base},${a.toFixed(3)})`
     ctx.arc(s.x, y, s.r, 0, Math.PI * 2)
@@ -136,9 +139,11 @@ function onVisibility() {
   if (!document.hidden) raf = requestAnimationFrame(loop)
 }
 
+// sky-top = 停在顶部或正在往下拉(见下面 .sky 的样式);
 // 给 style.css 用:sky-pulled = 正在顶部往下拉(只有 Safari 会给出负的 scrollY),sky-below = 已经滚过第一屏
 function markScroll() {
   const root = document.documentElement.classList
+  root.toggle('sky-top', window.scrollY <= 0)
   root.toggle('sky-pulled', window.scrollY < 0)
   root.toggle('sky-below', window.scrollY > window.innerHeight)
 }
@@ -164,7 +169,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', resize)
   window.removeEventListener('scroll', onScroll)
   document.removeEventListener('visibilitychange', onVisibility)
-  document.documentElement.classList.remove('sky-pulled', 'sky-below')
+  document.documentElement.classList.remove('sky-top', 'sky-pulled', 'sky-below')
 })
 
 watch(isDark, () => {
@@ -194,6 +199,14 @@ watch(isDark, () => {
     radial-gradient(ellipse 120% 70% at 50% -10%, var(--sky-top) 0%, transparent 70%),
     var(--vp-c-bg);
   --sky-top: rgba(139, 109, 235, 0.18);
+}
+/* 在顶部时改成跟着页面走。Safari 下拉回弹时,fixed 的星空会缺一截(高度等于下拉距离),
+   页面顶边露出一道硬边。停在顶部就先换好,不等开始拉:两种定位此时位置相同,看不出切换 */
+.sky-top .sky {
+  position: absolute;
+  bottom: auto;
+  height: 100vh;
+  height: 100dvh;
 }
 .dark .sky {
   --sky-top: rgba(67, 48, 166, 0.55);
@@ -257,8 +270,11 @@ watch(isDark, () => {
 .sky__edge {
   position: absolute;
   inset: 0 0 auto 0;
-  height: 120px;
-  background: linear-gradient(180deg, var(--sky-edge), transparent);
+  height: 180px;
+  background: var(--sky-edge);
+  /* 先慢后快再慢:直线渐变在起点有个折角,看着像一条缝 */
+  -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.92) 15%, rgba(0, 0, 0, 0.7) 33%, rgba(0, 0, 0, 0.36) 57%, rgba(0, 0, 0, 0.1) 80%, transparent);
+  mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.92) 15%, rgba(0, 0, 0, 0.7) 33%, rgba(0, 0, 0, 0.36) 57%, rgba(0, 0, 0, 0.1) 80%, transparent);
 }
 
 /* 底部渐隐到页面底色,让长页面下半段回到干净的阅读背景 */

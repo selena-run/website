@@ -471,14 +471,15 @@ async function saveWithButler(L, name) {
   }
   // 助理面板是毛玻璃(半透明底 + backdrop-filter)。它和主窗口是两个 view、分开截的,
   // 叠图时没有"背后模糊"这一步,背后的内容会清清楚楚透出来 —— 所以截图时把玻璃底换成
-  // 它在浅色背景上的等效不透明色。
+  // 它在当前主题背景上的等效不透明色(深色窗口背后是深的,浅色窗口背后是白的)。
   await bp.evaluate(() => {
     const d = document.querySelector('.butler-drawer')
     if (!d) return
     const m = getComputedStyle(d).getPropertyValue('--butler-glass').match(/rgba?\(([^)]+)\)/)
     if (!m) return
     const [r, g, b, a = 1] = m[1].split(',').map((x) => parseFloat(x))
-    const mix = (c) => Math.round(c * a + 255 * (1 - a))
+    const behind = document.documentElement.dataset.theme === 'dark' ? 27 : 255
+    const mix = (c) => Math.round(c * a + behind * (1 - a))
     d.style.setProperty('--butler-glass', `rgb(${mix(r)}, ${mix(g)}, ${mix(b)})`)
   })
   await H.settleAnimations(page)
