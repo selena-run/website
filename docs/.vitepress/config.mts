@@ -6,7 +6,7 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
 // 安装脚本 docs/public/install.sh 里的默认仓库地址是另写的一份,换地址时两处一起改。
 export const REPO_URL = 'https://github.com/selena-run/selena'
 const SITE_URL = 'https://selena.run'
-const DESCRIPTION = '和 AI 一起干活的桌面工作台:本地开发环境,加一位管待办和提醒的助理。'
+const DESCRIPTION = '默认用 Claude Code,也可换成 Codex。对话、编辑器、Git、终端和预览在一个窗口里,另有助理管待办和提醒。'
 
 export default withMermaid(
   defineConfig({
@@ -23,7 +23,7 @@ export default withMermaid(
       ['meta', { name: 'theme-color', content: '#6247c9' }],
       ['meta', { property: 'og:type', content: 'website' }],
       ['meta', { property: 'og:site_name', content: 'Selena' }],
-      ['meta', { property: 'og:title', content: 'Selena — 和 AI 一起干活的桌面工作台' }],
+      ['meta', { property: 'og:title', content: 'Selena — AI 桌面工作台' }],
       ['meta', { property: 'og:description', content: DESCRIPTION }],
       ['meta', { property: 'og:image', content: `${SITE_URL}/screenshots/main-dark.png` }],
       ['meta', { name: 'twitter:card', content: 'summary_large_image' }],

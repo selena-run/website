@@ -1,6 +1,6 @@
 ---
 layout: home
-title: Selena — 和 AI 一起干活的桌面工作台
+title: Selena — AI 桌面工作台
 
 hero:
   name: Selena
