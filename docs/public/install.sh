@@ -75,7 +75,7 @@ check_platform() {
         if [ "$(sysctl -n sysctl.proc_translated 2>/dev/null || echo 0)" = 1 ]; then
           die "当前终端跑在 Rosetta 下" "请换一个原生 arm64 的终端再运行。"
         fi
-        note "注意:Intel Mac 没有测试过,主力平台是 Apple Silicon。"
+        note "注意:尚未在 Intel Mac 上测试,建议使用 Apple Silicon 机型。"
       fi ;;
     Linux) ;;
     *) die "不支持的系统:$OS" "目前只支持 macOS 和 Linux。" ;;

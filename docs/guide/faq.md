@@ -18,7 +18,7 @@ Selena 本身免费开源(Apache License 2.0)。AI 的用量走你自己的 API 
 
 ## 支持哪些平台?
 
-macOS(Apple Silicon)是主力平台;Linux 能跑(开发和自动化测试就在 Linux 上);Windows 有打包配置但没测过,还没有安装包。
+支持 macOS(Apple Silicon)和 Linux(x64 / arm64),都有安装包。暂不支持 Windows。
 
 ## 会读写我的 `~/.claude` 吗?
 

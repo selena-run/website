@@ -10,13 +10,13 @@ const PLATFORMS = [
   {
     id: 'mac',
     name: 'macOS',
-    note: 'Apple Silicon,主力平台',
+    note: 'Apple Silicon(M 系列芯片)',
     files: [{ label: '下载 .dmg', name: 'Selena-mac-arm64.dmg' }],
   },
   {
     id: 'linux',
     name: 'Linux',
-    note: 'Ubuntu / Debian 用 .deb',
+    note: 'x64 / arm64 架构',
     files: [
       { label: 'x64 .deb', name: 'Selena-linux-x64.deb' },
       { label: 'x64 .AppImage', name: 'Selena-linux-x64.AppImage' },

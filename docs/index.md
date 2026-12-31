@@ -114,7 +114,7 @@ showcase:
   <header v-reveal class="section-head">
     <p class="section-eyebrow">下载</p>
     <h2 class="section-title">下载<span class="grad-text">安装包</span></h2>
-    <p class="lead">macOS 安装包没有 Apple 的签名证书,第一次打开会被系统拦一下,放行步骤见 <a href="/guide/install#第一次打开被系统拦住">安装与运行</a>。官方插件源已经配好,装完在 设置 → 插件管理 里挑。</p>
+    <p class="lead">macOS 安装包没有 Apple 的签名证书,第一次打开会被系统拦截,放行步骤见 <a href="/guide/install#第一次打开被系统拦住">安装与运行</a>。官方插件源已经配好,安装后在 设置 → 插件管理 里添加插件。</p>
   </header>
   <DownloadGrid />
 </section>
@@ -123,7 +123,7 @@ showcase:
   <header v-reveal class="section-head">
     <p class="section-eyebrow">从源码安装</p>
     <h2 class="section-title">一行命令<span class="grad-text">安装</span></h2>
-    <p class="lead">脚本会下载源码,在你的机器上构建并安装,重复运行就是更新。需要 Node.js ≥ 22.22.2、npm、git 和约 6 GB 磁盘空间。macOS(Apple Silicon)是主力平台,Linux 能跑。</p>
+    <p class="lead">脚本会下载源码,在你的机器上构建并安装,重复运行就是更新。需要 Node.js ≥ 22.22.2、npm、git 和约 6 GB 磁盘空间。支持 macOS(Apple Silicon)和 Linux。</p>
   </header>
   <div v-reveal class="home-terminal">
     <div class="home-terminal__inner">
