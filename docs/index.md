@@ -123,7 +123,7 @@ showcase:
   <header v-reveal class="section-head">
     <p class="section-eyebrow">从源码安装</p>
     <h2 class="section-title">一行命令<span class="grad-text">安装</span></h2>
-    <p class="lead">脚本会下载源码,在你的机器上构建并安装,重复运行就是更新。需要 Node.js ≥ 22.22.2、npm、git 和约 6 GB 磁盘空间。支持 macOS(Apple Silicon)和 Linux。</p>
+    <p class="lead">脚本会下载源码,在你的机器上构建并安装,重复运行就是更新。需要 Node.js ≥ 22.22.2、npm、git 和约 6 GB 磁盘空间。支持 macOS 和 Linux。</p>
   </header>
   <div v-reveal class="home-terminal">
     <div class="home-terminal__inner">

@@ -10,7 +10,7 @@ description: 下载安装包,或用一条命令从源码构建并安装 Selena:�
 
 | 平台 | 支持情况 |
 |---|---|
-| macOS(Apple Silicon) | 支持 |
+| macOS(Apple Silicon / Intel) | 支持 |
 | Linux(x64 / arm64) | 支持,但没有通知中心小组件和系统手势这类 macOS 专属功能 |
 | Windows | 暂不支持 |
 

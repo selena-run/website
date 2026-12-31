@@ -10,8 +10,11 @@ const PLATFORMS = [
   {
     id: 'mac',
     name: 'macOS',
-    note: 'Apple Silicon(M 系列芯片)',
-    files: [{ label: '下载 .dmg', name: 'Selena-mac-arm64.dmg' }],
+    note: 'Apple Silicon(M 系列)、Intel 芯片',
+    files: [
+      { label: 'Apple Silicon .dmg', name: 'Selena-mac-arm64.dmg' },
+      { label: 'Intel .dmg', name: 'Selena-mac-x64.dmg' },
+    ],
   },
   {
     id: 'linux',
