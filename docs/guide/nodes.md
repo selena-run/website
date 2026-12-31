@@ -47,7 +47,7 @@ Codex 和 Claude Code 的差别:
 
 [助理](./butler) 默认跟着默认引擎走,也可以在 <span class="ui-path">设置 → 模型 → 各处用哪个模型</span> 里单独选。她总是跑在本机。
 
-Cursor 还没接上。
+Grok Build(原 Cursor)暂未支持。
 
 ### Codex 的账号
 
@@ -57,6 +57,8 @@ Cursor 还没接上。
 |---|---|
 | ChatGPT 官方登录 | 点「登录」,在浏览器里同意。和你在终端里跑 `codex login` 是同一份登录,由 Codex 自己存在 `~/.codex/auth.json` |
 | API key / 网关 | 服务地址填 `https://api.openai.com/v1`(带 `/v1`),再填 key。走自建网关的话,网关要支持 Responses 接口。key 只放进 Codex 子进程的环境变量,不写进 `~/.codex` |
+
+ChatGPT 登录不能用于商业服务或托管服务,OpenAI 也有支持地区的限制,见[条款与地区](./login#使用-codex)。
 
 Codex 引擎的账号下拉里只列 Codex 账号,Claude Code 引擎只列 Claude 账号。
 

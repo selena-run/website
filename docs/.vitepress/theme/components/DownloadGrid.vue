@@ -1,8 +1,6 @@
 <script setup lang="ts">
 // 安装包下载。链接固定指向 GitHub 最新 Release 里的同名文件(文件名不带版本号),发新版本不用改这里。
 // 文件名由代码仓库的 .github/workflows/release.yml 和 scripts/package.sh 决定,那边改名这里要一起改。
-import { onMounted, ref } from 'vue'
-
 const RELEASES = 'https://github.com/selena-run/selena/releases'
 const file = (name: string) => `${RELEASES}/latest/download/${name}`
 
@@ -28,20 +26,12 @@ const PLATFORMS = [
     ],
   },
 ]
-
-// 只用来把当前系统那张卡标出来,认不出就都不标
-const here = ref('')
-onMounted(() => {
-  const ua = navigator.userAgent
-  if (/iPhone|iPad|Android/.test(ua)) return
-  here.value = /Mac/.test(ua) ? 'mac' : /Linux/.test(ua) ? 'linux' : ''
-})
 </script>
 
 <template>
   <div class="dl">
-    <div v-for="p in PLATFORMS" :key="p.id" class="dl__card" :class="{ 'is-here': here === p.id }">
-      <h3 class="dl__name">{{ p.name }}<span v-if="here === p.id" class="dl__here">你的系统</span></h3>
+    <div v-for="p in PLATFORMS" :key="p.id" class="dl__card">
+      <h3 class="dl__name">{{ p.name }}</h3>
       <p class="dl__note">{{ p.note }}</p>
       <div class="dl__files">
         <a v-for="f in p.files" :key="f.name" :href="file(f.name)">{{ f.label }}</a>
@@ -70,19 +60,10 @@ onMounted(() => {
   border-radius: 18px;
   background: var(--glass-bg);
 }
-.dl__card.is-here { border-color: var(--vp-c-brand-1); }
 .dl__name {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-}
-.dl__here {
-  color: var(--vp-c-brand-1);
-  font-size: 13px;
-  font-weight: 500;
 }
 .dl__note {
   flex: 1;

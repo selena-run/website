@@ -1,10 +1,10 @@
 ---
-description: 给 Selena 接上 API key、兼容网关或 Claude 订阅,管理多个账号,选模型和用心程度,看用量。
+description: 给 Selena 接上 API key、兼容网关、Claude 订阅或 Codex 账号,管理多个账号,选模型和用心程度,看用量。
 ---
 
 # 登录与账号
 
-Selena **不经手你的 Claude 账号密码**,也不设置 `ANTHROPIC_API_KEY` 环境变量。有两种接法。
+Selena **不经手你的 Claude 账号密码**,也不设置 `ANTHROPIC_API_KEY` 环境变量。默认引擎 Claude Code 有两种接法;使用 Codex 见[下文](#使用-codex)。
 
 ## 方式一:API key 或网关
 
@@ -20,6 +20,15 @@ Selena **不经手你的 Claude 账号密码**,也不设置 `ANTHROPIC_API_KEY` 
 
 ::: warning 条款
 Anthropic 要求第三方应用使用 API key。用订阅登录可能不被允许,账号可能因此受限,请先阅读[当前条款](https://code.claude.com/docs/en/legal-and-compliance)。
+:::
+
+## 使用 Codex
+
+先安装 OpenAI 的 `codex` 命令行,再在 <span class="ui-path">设置 → 模型 → 引擎和账号</span> 的 **Codex** 下面添加账号。可以用 OpenAI API key、网关或 ChatGPT 登录,填写方法见 [Codex 的账号](./nodes#codex-的账号)。
+
+::: warning 条款与地区
+- OpenAI 允许本地或开源应用使用 Codex 的 ChatGPT 登录,但**不允许用于商业服务或托管服务**,详见[官方说明](https://learn.chatgpt.com/docs/app-server)的 Auth endpoints 一节。
+- OpenAI 只在[支持的国家和地区](https://developers.openai.com/api/docs/supported-countries)提供 API 服务。在列表之外访问,账号可能被封禁或暂停。
 :::
 
 ## 管理多个账号

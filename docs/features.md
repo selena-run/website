@@ -43,7 +43,7 @@ Selena 是一个 AI 桌面工作台。默认用 Claude Code,也可换成 Codex�
 
 ### 引擎:Claude Code 或 Codex
 
-默认是 Claude Code。装了 OpenAI 的 `codex` 命令行的话,可以把某个项目切到 Codex,也可以把它设成默认引擎;时间线、权限卡、红线拦截、分叉和回退都是同一套界面。两种引擎都能跑在本机或虚拟机里。Cursor 还没接上。
+默认是 Claude Code。装了 OpenAI 的 `codex` 命令行的话,可以把某个项目切到 Codex,也可以把它设成默认引擎;时间线、权限卡、红线拦截、分叉和回退都是同一套界面。两种引擎都能跑在本机或虚拟机里。Grok Build(原 Cursor)暂未支持。
 
 详见 [节点 · 引擎 · 账号](./guide/nodes)。
 
