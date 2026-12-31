@@ -60,7 +60,7 @@ Selena 本身不收集你的数据,但下面这些功能会访问外部服务。
 
 | 用途 | 访问哪里 | 什么时候 |
 |---|---|---|
-| AI 对话 | Anthropic API,或你配置的网关 | 每次对话 |
+| AI 对话 | 使用 Claude Code 时是 Anthropic API,使用 Codex 时是 OpenAI;配置了网关就访问网关 | 每次对话 |
 | 查 Claude 用量 | Anthropic API | 用订阅登录时,刷新顶栏用量的时候 |
 | 法定节假日 | holiday-cn 数据(jsDelivr / GitHub raw) | 每周检查一次 |
 | 天气、城市定位 | 中国天气网、太平洋网络 IP 定位、sojson 天气接口 | 新标签页显示天气时 |
